@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospice and Palliative Care تمريض مسنين </title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --font-scale: 12px;
+            --cols: 2;
+            --header-1: #0f4c81;
+            --header-2: #1b6ca8;
+            --en-bg: #f8fafc;
+            --en-border: #2563eb;
+            --ar-bg: #f0fdf4;
+            --ar-border: #16a34a;
+            --eg-bg: #fffbeb;
+            --eg-border: #d97706;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #e2e8f0;
+            color: #1e293b;
+            padding: 8px;
+            line-height: 1.48;
+            font-size: var(--font-scale);
+        }
+        .toolbar {
+            background: #1e293b;
+            color: #fff;
+            padding: 9px 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            position: sticky;
+            top: 5px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .tool-btn {
+            background: #3b82f6;
+            color: #fff;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: opacity 0.2s, background 0.2s;
+        }
+        .tool-btn:hover { opacity: 0.9; }
+        .tool-btn.pdf-btn { background: #10b981; }
+        .tool-btn.print-btn { background: #f59e0b; color: #111827; }
+        .tool-btn.edit-btn { background: #8b5cf6; }
+        .tool-btn.save-btn { background: #0ea5e9; display: none; }
+        .tool-btn.toggle-off { background: #475569; opacity: 0.75; }
+        .search-input {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 12px;
+            width: 170px;
+        }
+        .search-input::placeholder { color: #94a3b8; }
+
+        #printableArea {
+            background: #ffffff;
+            padding: 8px;
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        .main-header {
+            background: linear-gradient(135deg, var(--header-1), var(--header-2));
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .main-header h1 {
+            font-size: 1.3em;
+            margin: 0;
+        }
+        .header-side-box {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-right: 4px solid #fde047;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #fef9c3;
+            max-width: 55%;
+            line-height: 1.35;
+        }
+
+        /* استغلال الصفحة بالكامل بدون فراغات مهدرة */
+        .two-column-grid {
+            column-count: var(--cols);
+            column-gap: 8px;
+            column-fill: auto;
+            width: 100%;
+        }
+        .topic-card {
+            background: #fff;
+            border-radius: 6px;
+            padding: 7px 9px;
+            margin-bottom: 7px;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid var(--header-2);
+            display: block;
+            width: 100%;
+            /* منع تقطيع الفقرة بين صفحتين: لو مش هتكفي تنزل كاملة في الصفحة الجديدة */
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        body.allow-split .topic-card {
+            break-inside: auto;
+            page-break-inside: auto;
+        }
+        .topic-title {
+            font-size: 1.04em;
+            font-weight: 800;
+            color: var(--header-1);
+            margin-bottom: 5px;
+            padding-bottom: 3px;
+            border-bottom: 1px dashed #cbd5e1;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+        .box {
+            padding: 5px 8px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            font-size: 0.96em;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .box:last-child { margin-bottom: 0; }
+        .box-label {
+            font-weight: 800;
+            font-size: 0.86em;
+            display: inline-block;
+            margin-left: 4px;
+            margin-bottom: 2px;
+        }
+        .box-content {
+            display: inline;
+        }
+        .list-lead {
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        /* تنسيق القوائم والتعداد (سطر تحت سطر بوضوح) */
+        .box ol,
+        .box ul,
+        .item-list {
+            display: block;
+            margin: 4px 0 2px 0;
+            padding-right: 18px;
+            padding-left: 0;
+            list-style-position: outside;
+        }
+        .en-box ol,
+        .en-box ul,
+        .en-box .item-list {
+            padding-right: 0;
+            padding-left: 20px;
+        }
+        .box li {
+            display: list-item;
+            margin-bottom: 3px;
+            line-height: 1.45;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .box li:last-child {
+            margin-bottom: 0;
+        }
+        .box ol li::marker {
+            font-weight: 800;
+        }
+
+        .en-box {
+            background-color: var(--en-bg);
+            border-left: 3px solid var(--en-border);
+            color: #0f172a;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            line-height: 1.38;
+        }
+        .en-box .box-label {
+            color: var(--en-border);
+            margin-left: 0;
+            margin-right: 4px;
+        }
+        .ar-box {
+            background-color: var(--ar-bg);
+            border-right: 3px solid var(--ar-border);
+            color: #064e3b;
+        }
+        .ar-box .box-label { color: var(--ar-border); }
+        .eg-box {
+            background-color: var(--eg-bg);
+            border-right: 3px solid var(--eg-border);
+            color: #78350f;
+        }
+        .eg-box .box-label { color: var(--eg-border); }
+
+        body.hide-ar .ar-box { display: none !important; }
+        body.hide-eg .eg-box { display: none !important; }
+        .topic-card.search-hidden { display: none !important; }
+
+        @media (max-width: 768px) {
+            .two-column-grid { column-count: 1; }
+            .header-side-box { max-width: 100%; }
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 5mm;
+        }
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            html, body {
+                width: 100%;
+                background: #fff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .toolbar { display: none !important; }
+            #printableArea {
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                border-radius: 0 !important;
+            }
+            .two-column-grid {
+                column-count: var(--cols);
+                column-gap: 6px;
+                column-fill: auto;
+                width: 100% !important;
+            }
+            .topic-card {
+                margin-bottom: 5px;
+                padding: 5px 7px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <strong>⚙️ التحكم:</strong>
+            <button type="button" class="tool-btn" onclick="changeFont(-0.5)">خط أصغر ➖</button>
+            <button type="button" class="tool-btn" onclick="changeFont(0.5)">خط أكبر ➕</button>
+            <button type="button" class="tool-btn" id="colsBtn" onclick="toggleCols()">الأعمدة (2) 📐</button>
+            <button type="button" class="tool-btn" id="splitBtn" onclick="toggleSplitMode()" title="تبديل بين إبقاء الفقرة كاملة في الصفحة أو أقصى ضغط للورق">📄 فقرة كاملة بالصفحة</button>
+            <button type="button" class="tool-btn" id="toggleArBtn" onclick="toggleSection('ar')">الفصحى ✓</button>
+            <button type="button" class="tool-btn" id="toggleEgBtn" onclick="toggleSection('eg')">العامية ✓</button>
+        </div>
+        <div class="toolbar-group">
+            <input type="text" class="search-input" id="searchInput" placeholder="🔍 ابحث في المحاضرة..." oninput="filterCards(this.value)">
+            <button type="button" class="tool-btn edit-btn" id="editBtn" onclick="toggleEdit()">✏️ تعديل</button>
+            <button type="button" class="tool-btn save-btn" id="saveHtmlBtn" onclick="saveEditedHTML()">💾 حفظ التعديلات</button>
+            <button type="button" class="tool-btn print-btn" onclick="window.print()">🖨️ طباعة / PDF (الأفضل)</button>
+            <button type="button" class="tool-btn pdf-btn" onclick="downloadDirectPDF()">📥 PDF مباشر</button>
+        </div>
+    </div>
+
+    <div id="printableArea">
+        <header class="main-header">
+            <h1>Hospice and Palliative Care تمريض مسنين </h1>
+            <div class="header-side-box" title="يمكنك تعديل هذا النص بالضغط على زر تعديل النص بالأعلى">MADE BY: BLACK ARCHIVE</div>
+        </header>
+        <main class="two-column-grid">
+            
+
+<section class="topic-card">
+    <div class="topic-title">Introduction to Hospice and Palliative Care / مقدمة في رعاية المحتضرين والرعاية التلطيفية</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            Caring for terminally ill patients and their families can be emotionally and physically challenging for nurses. These situations often involve intense stress and emotional exhaustion. Therefore, it is crucial to plan supportive activities that help nurses and other interdisciplinary team members cope with these pressures. Such activities include:
+            <ul class="item-list">
+                <li>Counseling sessions led by professional therapists.</li>
+                <li>Healthcare workers expressing their thoughts and feelings.</li>
+                <li>Receiving guidance on how to recognize and manage stress effectively.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            رعاية المرضى الميؤوس من شفائهم وعائلاتهم قد تكون مجهدة نفسيًا وجسديًا للممرضين. وغالبًا ما تتضمن هذه المواقف ضغوطًا شديدة وإرهاقًا عاطفيًا. لذلك، من الضروري التخطيط لأنشطة داعمة تساعد الممرضين وأعضاء الفريق الصحي متعدد التخصصات على التعامل مع هذه الضغوط. وتشمل هذه الأنشطة:
+            <ul class="item-list">
+                <li>جلسات إرشاد نفسي يديرها مختصون.</li>
+                <li>إتاحة الفرصة للعاملين في الرعاية الصحية للتعبير عن أفكارهم ومشاعرهم.</li>
+                <li>تعلم كيفية التعرف على التوتر وإدارته بفعالية.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            التمريض اللي بيتعامل مع حالات الوفاة أو المرضى اللي مفيش أمل في شفاهم بيتعرضوا لضغط عصبي ونفسي كبير جداً، وعشان كدة لازم نهتم بيهم هما كمان عن طريق:
+            <ul class="item-list">
+                <li>نعملهم جلسات مع دكاترة نفسيين متخصصين.</li>
+                <li>نخليهم يطلعوا كل اللي جواهم من مشاعر وأفكار عشان ميتعبوش.</li>
+                <li>نعلمهم إزاي يعرفوا إنهم مضغوطين وإزاي يسيطروا على الضغط ده صح.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Definition of Hospice Care / تعريف الرعاية بنظام الـ Hospice</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            Hospice care is a philosophy and system of care for patients who are terminally ill and for their families.
+            <ul class="item-list">
+                <li>It focuses on relieving symptoms and improving the quality of life for both patients and their loved ones.</li>
+                <li>Hospice recognizes dying as a natural process of life and shifts the goal of treatment from curing the disease to providing comfort and dignity.</li>
+                <li>It provides compassionate care and emotional support for patients in the final stages of incurable disease.</li>
+                <li>It aims to help them live as fully and comfortably as possible.</li>
+                <li>It believes that through appropriate care and a compassionate community, patients and families can prepare mentally and spiritually for death in a peaceful way.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            الرعاية بنظام الـ Hospice هي فلسفة ونظام رعاية مخصص للمرضى المصابين بأمراض نهائية ولعائلاتهم.
+            <ul class="item-list">
+                <li>تركز على تخفيف الأعراض وتحسين جودة حياة المريض وأحبائه.</li>
+                <li>تُقر بأن الموت عملية طبيعية من مراحل الحياة، وتنقل هدف العلاج من الشفاء إلى تحقيق الراحة والكرامة.</li>
+                <li>تقدم رعاية إنسانية ودعم عاطفي للمرضى في المراحل الأخيرة من الأمراض غير القابلة للشفاء.</li>
+                <li>تهدف إلى مساعدتهم على العيش براحة وبقدر من الاكتمال.</li>
+                <li>تؤمن بأن الرعاية المناسبة والمجتمع الرحيم يساعدان المرضى وعائلاتهم على الاستعداد النفسي والروحي للموت بطريقة سلمية ومرضية.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            نظام الـ Hospice ده مش مجرد علاج، ده "فلسفة" للمرضى اللي في أيامهم الأخيرة:
+            <ul class="item-list">
+                <li>الهدف مش إننا نعالج المرض نفسه، لكن إننا نريح المريض ونحسن جودة حياته هو وأهله.</li>
+                <li>بنتعامل مع الموت على إنه سنة الحياة، وبدل ما نرهق المريض بمحاولات علاج فاشلة، بنركز إنه يعيش بكرامة ومن غير وجع.</li>
+                <li>بنقدم دعم نفسي وحب للمريض في آخر مراحله عشان يحس إنه لسه عايش حياته بكرامة.</li>
+                <li>بنساعد الأهل والمريض إنهم يتقبلوا الموضوع ويستعدوا نفسياً وروحياً عشان الموت يمر بسلام وهدوء.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Definition of Palliative Care / تعريف الرعاية التلطيفية</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            Palliative care focuses on relieving physical suffering and improving the overall well-being of patients.
+            <ul class="item-list">
+                <li>It may be given alongside curative treatments or to patients living with chronic conditions, regardless of whether their illness is terminal.</li>
+                <li>It addresses not only the physical aspects but also the mental, social, and spiritual dimensions of health.</li>
+                <li>It is appropriate for patients at any stage of illness — from diagnosis to possible recovery.</li>
+                <li>It often includes life-prolonging treatments.</li>
+                <li>It uses a multidisciplinary approach involving highly trained professionals.</li>
+                <li>It is generally provided at the same facility where the patient first sought medical help.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            تركز الرعاية التلطيفية على تخفيف المعاناة الجسدية وتحسين الرفاه العام للمرضى.
+            <ul class="item-list">
+                <li>يمكن تقديمها إلى جانب العلاج الطبي أو للمرضى الذين يعانون من أمراض مزمنة، سواء كانت حالتهم نهائية أم لا.</li>
+                <li>تهتم بالجوانب الجسدية والنفسية والاجتماعية والروحية معًا.</li>
+                <li>مناسبة في جميع مراحل المرض، بدءًا من التشخيص وحتى الشفاء المحتمل.</li>
+                <li>غالبًا ما تشمل علاجات تساعد في إطالة الحياة.</li>
+                <li>تعتمد على نهج متعدد التخصصات يشمل مختصين ذوي تدريب عالٍ.</li>
+                <li>تُقدَّم عادةً في نفس المكان الذي بدأ فيه المريض العلاج الطبي.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            الرعاية التلطيفية (Palliative) دي هدفها الأساسي "تخفيف الوجع":
+            <ul class="item-list">
+                <li>ممكن المريض ياخدها وهو لسه بيتعالج من المرض عادي، ومش لازم يكون بيموت، ممكن تكون لأي حد عنده مرض مزمن وتعبان.</li>
+                <li>مش بتهتم بالجسم بس، لأ دي بتهتم بالنفسية والروح والجانب الاجتماعي كمان.</li>
+                <li>تنفع من أول يوم المريض بيعرف فيه إنه تعبان لحد ما يخف بإذن الله.</li>
+                <li>ممكن نستخدم فيها أدوية بتطول العمر وبتحسن الصحة.</li>
+                <li>بيشارك فيها فريق كامل من تخصصات مختلفة، وبتكون غالباً في نفس المستشفى اللي المريض بيتعالج فيها.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Indications and Eligibility / دواعي الاستعمال والأهلية</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            Palliative Care is appropriate for:
+            <ul class="item-list">
+                <li>Cancer.</li>
+                <li>End-stage heart, lung, liver, or kidney disease.</li>
+                <li>Neurological diseases (e.g., ALS, Parkinson’s disease, dementia).</li>
+                <li>Advanced HIV/AIDS.</li>
+                <li>Any serious illness causing complex symptom burdens.</li>
+            </ul>
+            Hospice Care is appropriate for:
+            <ul class="item-list">
+                <li>Life expectancy of six months or less (confirmed by a physician).</li>
+                <li>No longer pursuing curative treatment.</li>
+                <li>Patient and family agree to comfort-centered care.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            الرعاية التلطيفية مناسبة للحالات التالية:
+            <ul class="item-list">
+                <li>السرطان.</li>
+                <li>أمراض القلب أو الرئة أو الكبد أو الكلى في مراحلها النهائية.</li>
+                <li>الأمراض العصبية (مثل التصلب الجانبي الضموري، وباركنسون، والخرف).</li>
+                <li>الإيدز أو فيروس HIV في مراحله المتقدمة.</li>
+                <li>أي مرض خطير يسبب أعراضًا معقدة.</li>
+            </ul>
+            الرعاية بنظام الـ Hospice مناسبة للحالات التالية:
+            <ul class="item-list">
+                <li>توقع حياة لا يتجاوز ستة أشهر (يحدده الطبيب).</li>
+                <li>توقف العلاج بهدف الشفاء.</li>
+                <li>موافقة المريض والعائلة على الرعاية التي تركز على الراحة فقط.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            إمتى نختار كل نوع؟
+            <ul class="item-list">
+                <li><strong>الرعاية التلطيفية:</strong> بنستخدمها مع حالات السرطان، الفشل الكلوي أو الكبدي أو القلبي، الأمراض العصبية زي الرعاش والزهايمر، وحالات الإيدز المتأخرة.</li>
+                <li><strong>نظام الـ Hospice:</strong> بنلجأ له لما الدكتور يقول إن المريض قدامه 6 شهور أو أقل، ولما المريض وأهله يقرروا يوقفوا العلاج الكيماوي أو العمليات ويركزوا بس إن المريض ميتوجعش.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Goals of Care / أهداف الرعاية</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            Palliative Care Goals:
+            <ul class="item-list">
+                <li>Improve quality of life at any stage of disease.</li>
+                <li>Can be provided alongside curative treatment.</li>
+                <li>Focus on symptom control and emotional support.</li>
+                <li>Appropriate for chronic or progressive illnesses.</li>
+            </ul>
+            Hospice Care Goals:
+            <ul class="item-list">
+                <li>Improve quality of life at the end of life.</li>
+                <li>Provided when curative treatment is stopped.</li>
+                <li>Focus on comfort, dignity, and a peaceful death.</li>
+                <li>Appropriate when life expectancy is six months or less.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            أهداف الرعاية التلطيفية:
+            <ul class="item-list">
+                <li>تحسين جودة الحياة في أي مرحلة من مراحل المرض.</li>
+                <li>يمكن تقديمها إلى جانب العلاج الطبي.</li>
+                <li>تركز على السيطرة على الأعراض والدعم النفسي.</li>
+                <li>مناسبة للأمراض المزمنة أو المتقدمة.</li>
+            </ul>
+            أهداف رعاية الـ Hospice:
+            <ul class="item-list">
+                <li>تحسين جودة الحياة في نهاية العمر.</li>
+                <li>تُقدَّم عند توقف العلاج الشفائي.</li>
+                <li>تركز على الراحة والكرامة والموت بسلام.</li>
+                <li>مناسبة عند توقع حياة أقل من ستة أشهر.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            الفرق في الأهداف ببساطة:
+            <ul class="item-list">
+                <li><strong>التلطيفية:</strong> هدفها المريض يعيش كويس في أي وقت من مرضه، وبناخدها مع علاج الدكتور عادي عشان نسيطر على الوجع.</li>
+                <li><strong>الـ Hospice:</strong> هدفها المريض يقضي أيامه الأخيرة بكرامة ومن غير ألم، وبتبدأ لما نوقف محاولات الشفاء لأن الحالة خلاص في نهايتها.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Common Symptoms and Nursing Interventions / الأعراض الشائعة والتدخلات التمريضية</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            <ul class="item-list">
+                <li><strong>Physical (Pain, dyspnea, fatigue, nausea, constipation, pressure sores):</strong> Pain management using the WHO ladder, oxygen therapy, relaxation, repositioning, bowel regimen.</li>
+                <li><strong>Psychological (Anxiety, depression, fear, confusion):</strong> Active listening, reassurance, therapeutic communication, counseling referral.</li>
+                <li><strong>Social (Isolation, family conflict, financial stress):</strong> Family meetings, social worker involvement, community resource connection.</li>
+                <li><strong>Spiritual (Hopelessness, loss of meaning):</strong> Spiritual care, chaplain visits, promoting reflection and peace.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            الأعراض الشائعة في الرعاية التلطيفية:
+            <ul class="item-list">
+                <li><strong>جسدية (الألم، ضيق التنفس، التعب، الغثيان، الإمساك، تقرحات الفراش):</strong> يتم التعامل معها عبر تسكين الألم وفق سلم منظمة الصحة العالمية، الأكسجين، الراحة، تغيير الوضعية، وتنظيم الأمعاء.</li>
+                <li><strong>نفسية (القلق، الاكتئاب، الخوف، الارتباك):</strong> الاستماع الفعال، الطمأنة، التواصل العلاجي، والإحالة للإرشاد النفسي.</li>
+                <li><strong>اجتماعية (العزلة، الصراعات العائلية، الضغوط المادية):</strong> اجتماعات عائلية، إشراك الأخصائي الاجتماعي، والربط بالموارد المجتمعية.</li>
+                <li><strong>روحية (اليأس، فقدان المعنى):</strong> الرعاية الروحية، زيارات رجال الدين، وتعزيز التأمل والسلام الداخلي.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            إزاي التمريض بيتعامل مع المشاكل المختلفة:
+            <ul class="item-list">
+                <li><strong>لو المشكلة جسدية:</strong> زي الوجع أو النهجان، بندي مسكنات قوية بالترتيب الصح، وبنستخدم أكسجين، وبنغير وضعية المريض عشان ميتعبش من القعدة.</li>
+                <li><strong>لو المشكلة نفسية:</strong> زي الخوف أو الاكتئاب، بنسمع المريض كويس جداً ونطمنه ونخليه يتكلم مع متخصص.</li>
+                <li><strong>لو المشكلة اجتماعية:</strong> زي مشاكل مع الأهل أو فلوس، بنقعد مع العيلة كلها وبنجيب أخصائي اجتماعي يحل الأزمات دي.</li>
+                <li><strong>لو المشكلة روحية:</strong> زي إنه فاقد الأمل، بنوفرله دعم ديني وروحاني يساعده يحس بالسلام النفسي.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<section class="topic-card">
+    <div class="topic-title">Components of Palliative and Hospice Care | مكونات الرعاية التلطيفية ورعاية الحالات الحرجة</div>
+    <div class="box en-box"><span class="box-label">English:</span> <div class="box-content">
+        <ul class="item-list">
+            <li>Psychological: such as anxiety, depression, fear, and confusion – involves active listening, reassurance, therapeutic communication, and referral to a psychologist.</li>
+            <li>Social: such as isolation, family conflicts, or financial pressures – managed through family meetings, communication with social workers, and linking the patient to community support resources.</li>
+            <li>Spiritual: such as loss of hope or meaning – includes spiritual care, support from clergy, and encouraging meditation and inner peace.</li>
+        </ul>
+        <ol class="item-list">
+            <li>Physical Care – managing pain, symptoms (dyspnea, nausea, constipation, fatigue), skin integrity, hygiene, nutrition, and hydration.</li>
+            <li>Psychological Care – coping with fear, anxiety, depression; providing counseling; supporting identity and independence; encouraging life review.</li>
+            <li>Social Care – family involvement, education, financial assistance, and building support networks.</li>
+            <li>Spiritual Care – respecting cultural and religious beliefs; providing chaplain support; exploring meaning, hope, and forgiveness.</li>
+        </ol>
+    </div></div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> <div class="box-content">
+        <ul class="item-list">
+            <li>نفسية: مثل القلق والاكتئاب والخوف والارتباك – ويُستخدم فيها الإصغاء الفعّال، الطمأنة، التواصل العلاجي، والإحالة إلى استشاري نفسي.</li>
+            <li>اجتماعية: مثل العزلة، أو خلافات الأسرة، أو الضغوط المالية – ويُعالج ذلك بعقد لقاءات أسرية، التواصل مع الأخصائي الاجتماعي، وربط المريض بمصادر دعم مجتمعية.</li>
+            <li>روحية: مثل فقدان الأمل أو المعنى – وتشمل الرعاية الروحية، دعم رجال الدين، وتشجيع التأمل والسلام النفسي.</li>
+        </ul>
+        <ol class="item-list">
+            <li>الرعاية الجسدية: إدارة الألم، الأعراض (ضيق النفس، الغثيان، الإمساك، التعب)، العناية بالبشرة والنظافة والتغذية والترطيب.</li>
+            <li>الرعاية النفسية: مساعدة المريض على التعامل مع الخوف والقلق والاكتئاب، وتقديم الاستشارات، ودعم الهوية والاستقلالية، وتشجيع استعراض حياة المريض.</li>
+            <li>الرعاية الاجتماعية: إشراك الأسرة وتثقيفها، المساعدة المادية، وتأسيس شبكات دعم اجتماعي.</li>
+            <li>الرعاية الروحية: احترام المعتقدات الثقافية والدينية، تقديم الدعم الديني، واستكشاف المعنى والأمل والغفران.</li>
+        </ol>
+    </div></div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> <div class="box-content">
+        الرعاية دي مش بس دواء، دي بتغطي 4 جوانب مهمة:
+        <ul class="item-list">
+            <li><b>الجانب الجسدي:</b> بنسيطر على الوجع، والنهجان، والغممان، وبنهتم بنظافة المريض وأكله وشربه.</li>
+            <li><b>الجانب النفسي:</b> بنسمع للمريض كويس وبنطمنه عشان نخرجه من حالة القلق والاكتئاب والخوف، وبنخليه يحس بكيانه واستقلاليته.</li>
+            <li><b>الجانب الاجتماعي:</b> بنحل مشاكل العزلة أو الخناقات الأسرية، وبنساعدهم لو فيه ضغوط مادية ونوصلهم بجهات تدعمهم.</li>
+            <li><b>الجانب الروحي:</b> بنحترم دين المريض ومعتقداته، وبنساعده يلاقي سلام نفسي وأمل حتى في أصعب الظروف.</li>
+        </ul>
+    </div></div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Characteristics of a Hospice | خصائص رعاية الـ Hospice</div>
+    <div class="box en-box"><span class="box-label">English:</span> <div class="box-content">
+        <ol class="item-list">
+            <li>Patient and family are considered a single unit of care.</li>
+            <li>Focuses on symptom control (pain, emotional, psychosocial, spiritual).</li>
+            <li>Services are planned by an interdisciplinary team including professionals and volunteers.</li>
+            <li>Provides 24-hour, 7-days-a-week availability.</li>
+            <li>Physician-directed and nurse-coordinated; volunteers and family members assist actively.</li>
+            <li>Offers bereavement services to survivors.</li>
+            <li>Further medical interventions are supportive, not curative.</li>
+            <li>Pain control aims to prevent, not just relieve pain.</li>
+            <li>Home care is coordinated with inpatient services if needed.</li>
+        </ol>
+    </div></div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> <div class="box-content">
+        <ol class="item-list">
+            <li>يُنظر إلى المريض وأسرته كوحدة رعاية واحدة.</li>
+            <li>تركز على السيطرة على الأعراض الجسدية والعاطفية والنفسية والروحية.</li>
+            <li>تُخطط الخدمات بواسطة فريق متعدد التخصصات يشمل مختصين ومتطوعين.</li>
+            <li>تتوفر الرعاية على مدار الساعة طوال الأسبوع.</li>
+            <li>بإشراف الطبيب وتنسيق الممرض، مع مشاركة فعّالة من المتطوعين والأسرة.</li>
+            <li>تقدم خدمات دعم الحزن لأفراد العائلة بعد الوفاة.</li>
+            <li>أي تدخل طبي إضافي يكون داعمًا وليس علاجيًا.</li>
+            <li>السيطرة على الألم تهدف للوقاية منه قبل حدوثه، وليس مجرد تخفيفه.</li>
+            <li>تنسق خدمات الرعاية المنزلية مع المستشفى عند الحاجة.</li>
+        </ol>
+    </div></div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> <div class="box-content">
+        مميزات نظام الـ Hospice هي:
+        <ul class="item-list">
+            <li>المريض وأهله بنعاملهم كأنهم شخص واحد محتاج رعاية.</li>
+            <li>هدفنا نسيطر على كل أنواع التعب (وجع جسم، وجع نفس، أو روح).</li>
+            <li>فريق كامل من دكاترة وتمريض ومتطوعين هما اللي بيحطوا الخطة.</li>
+            <li>الخدمة موجودة 24 ساعة في اليوم، طول أيام الأسبوع.</li>
+            <li>الدكتور بيشرف والممرض بينسق، والأهل والمتطوعين ليهم دور كبير.</li>
+            <li>حتى بعد الوفاة، بنفضل مع الأهل عشان نساعدهم يتخطوا الحزن.</li>
+            <li>مفيش علاج للمرض نفسه، كل التدخلات هدفها الراحة بس.</li>
+            <li>مش بنستنى المريض يتوجع عشان نديله مسكن، إحنا بنمنع الوجع أصلاً إنه يحصل.</li>
+            <li>لو المريض في البيت ومحتاج يروح المستشفى، التنسيق بيكون جاهز فوراً.</li>
+        </ul>
+    </div></div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Role of the Nurse | دور الممرض</div>
+    <div class="box en-box"><span class="box-label">English:</span> <div class="box-content">
+        The hospice nurse provides palliative nursing care to terminally ill patients and their families, addressing physical, psychological, emotional, and spiritual needs in collaboration with an interdisciplinary team available 24/7.
+        The nurse acts as a case manager, coordinating care plans, medications, supplies, and support services. Flexibility and adaptability are crucial as patient needs constantly change.
+        <br>Nursing Roles:
+        <ul class="item-list">
+            <li>Care Provider: delivers holistic comfort care, manages pain and symptoms.</li>
+            <li>Advocate: protects patient rights and dignity.</li>
+            <li>Educator: teaches families about care and medications.</li>
+            <li>Communicator: facilitates open dialogue.</li>
+            <li>Emotional Support: listens empathetically.</li>
+            <li>Coordinator: ensures team collaboration.</li>
+            <li>Bereavement Support: helps families through grief.</li>
+        </ul>
+    </div></div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> <div class="box-content">
+        يقوم الممرض في الـ Hospice بتقديم رعاية تلطيفية شاملة للمرضى الميؤوس من شفائهم وعائلاتهم، تشمل احتياجاتهم الجسدية والنفسية والعاطفية والروحية، بالتعاون مع فريق صحي متكامل متاح على مدار الساعة.
+        يعمل الممرض كمدير حالة، منسقًا خطط الرعاية والأدوية والمستلزمات والخدمات المساندة، ويجب أن يكون مرنًا نظرًا لتغير احتياجات المرضى المستمر.
+        <br>أدوار الممرض:
+        <ul class="item-list">
+            <li>مقدم رعاية: يوفر راحة شاملة ويدير الألم والأعراض.</li>
+            <li>مدافع: يحمي حقوق المريض وكرامته.</li>
+            <li>مثقف: يعلّم الأسرة حول الأدوية والرعاية.</li>
+            <li>متواصل: يسهل الحوار المفتوح.</li>
+            <li>داعم عاطفي: يصغي بتعاطف.</li>
+            <li>منسق: يضمن التعاون بين الفريق.</li>
+            <li>داعم بعد الوفاة: يساعد الأسرة في تجاوز الحزن.</li>
+        </ul>
+    </div></div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> <div class="box-content">
+        الممرض هنا هو "المايسترو" اللي بيدير كل حاجة:
+        <ul class="item-list">
+            <li><b>مدير حالة:</b> بينسق الأدوية والمستلزمات وخطط العلاج، ولازم يكون مرن جداً لأن حالة المريض بتتغير بسرعة.</li>
+            <li><b>مقدم رعاية:</b> هو اللي بيريّح المريض ويسيطر على وجعه.</li>
+            <li><b>محامي (Advocate):</b> بيدافع عن حق المريض وكرامته.</li>
+            <li><b>مدرس:</b> بيعلم الأهل إزاي يتعاملوا مع المريض ويدوله الدواء.</li>
+            <li><b>داعم نفسي:</b> بيسمع للمريض بقلبه وبيواسي الأهل حتى بعد ما المريض يتوفى.</li>
+        </ul>
+    </div></div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Standards of Practice &amp; Interdisciplinary Team | معايير الممارسة والفريق المتكامل</div>
+    <div class="box en-box"><span class="box-label">English:</span> <div class="box-content">
+        Standards of Hospice Nursing Practice:
+        <ol class="item-list">
+            <li>Assessment: Collect patient and family data.</li>
+            <li>Diagnosis: Analyze data to determine problems.</li>
+            <li>Outcome Identification: Define individualized goals.</li>
+            <li>Planning: Develop a care plan to meet goals.</li>
+            <li>Implementation: Carry out nursing interventions.</li>
+            <li>Evaluation: Assess progress toward goals.</li>
+        </ol>
+        Hospice services are provided by an interdisciplinary team including physicians, nurses, social workers, spiritual counselors, and volunteers. The team meets every 1 – 2 weeks to review and update care plans.
+        <br>Team Roles:
+        <ul class="item-list">
+            <li>Nurse: coordinates care, assesses symptoms, provides education.</li>
+            <li>Physician: confirms diagnosis, manages symptoms.</li>
+            <li>Social Worker: provides counseling and resources.</li>
+            <li>Spiritual Counselor: offers religious and existential support.</li>
+            <li>Volunteers: provide companionship and respite.</li>
+            <li>Physiotherapist: maintains comfort and mobility.</li>
+            <li>Bereavement Counselor: supports family after death.</li>
+        </ul>
+    </div></div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> <div class="box-content">
+        معايير ممارسة التمريض في الـ Hospice:
+        <ol class="item-list">
+            <li>التقييم: جمع بيانات المريض والعائلة.</li>
+            <li>التشخيص: تحليل البيانات لتحديد المشكلات.</li>
+            <li>تحديد الأهداف: وضع أهداف فردية.</li>
+            <li>التخطيط: إعداد خطة رعاية مناسبة.</li>
+            <li>التنفيذ: تطبيق التدخلات التمريضية.</li>
+            <li>التقييم: متابعة التقدم نحو الأهداف.</li>
+        </ol>
+        تُقدَّم خدمات الـ Hospice بواسطة فريق متعدد التخصصات يضم أطباء وممرضين وأخصائيين اجتماعيين ومستشارين روحيين ومتطوعين. ويجتمع الفريق كل أسبوع أو أسبوعين لمراجعة وتحديث خطط الرعاية.
+        <br>أدوار الفريق:
+        <ul class="item-list">
+            <li>الممرض: ينسق الرعاية ويقيّم الأعراض ويوجه الأسرة.</li>
+            <li>الطبيب: يؤكد التشخيص ويدير الأعراض.</li>
+            <li>الأخصائي الاجتماعي: يقدم الدعم النفسي والمساعدات.</li>
+            <li>المرشد الروحي: يقدم الدعم الديني والروحي.</li>
+            <li>المتطوعون: يوفرون المرافقة والدعم.</li>
+            <li>أخصائي العلاج الطبيعي: يحافظ على الراحة والحركة.</li>
+            <li>مستشار الحزن: يدعم الأسرة بعد الوفاة.</li>
+        </ul>
+    </div></div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> <div class="box-content">
+        خطوات شغل التمريض (العملية التمريضية):
+        <ol class="item-list">
+            <li>بنجمع معلومات عن المريض وأهله.</li>
+            <li>بنحدد المشاكل اللي عندهم.</li>
+            <li>بنحط أهداف عايزين نوصلها.</li>
+            <li>بنرسم خطة، وبعدين ننفذها، وفي الآخر بنشوف هل حققنا الأهداف ولا لأ.</li>
+        </ol>
+        الفريق اللي شغال (Interdisciplinary Team):
+        <ul class="item-list">
+            <li>مش بس دكتور وممرض، ده معاهم أخصائي اجتماعي، ومرشد ديني، ومتطوعين، وأخصائي علاج طبيعي.</li>
+            <li>الفريق ده بيقعد مع بعض كل أسبوع أو أسبوعين عشان يراجعوا حالة المريض ويعدلوا الخطة لو محتاجة.</li>
+        </ul>
+    </div></div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Palliative Care vs Hospice Care | الفرق بين الرعاية التلطيفية والـ Hospice</div>
+    <div class="box en-box"><span class="box-label">English:</span> <div class="box-content">
+        Both palliative and hospice care aim to enhance quality of life and relieve suffering, but differ in timing and goals.
+        <ul class="item-list">
+            <li><b>Timing:</b> Palliative Care begins at diagnosis | Hospice Care begins when treatment stops.</li>
+            <li><b>Goal:</b> Palliative Care aims to relieve suffering | Hospice Care aims to provide comfort at end of life.</li>
+            <li><b>Eligibility:</b> Palliative Care is for any stage of illness | Hospice Care is for life expectancy ≤ 6 months.</li>
+            <li><b>Treatment:</b> Palliative Care is alongside curative therapy | Hospice Care has no curative therapy.</li>
+            <li><b>Setting:</b> Palliative Care is in hospitals, clinics, home | Hospice Care is in home, hospice units.</li>
+            <li><b>Team Focus:</b> Palliative Care focuses on symptom management | Hospice Care focuses on end-of-life care and family support.</li>
+        </ul>
+    </div></div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> <div class="box-content">
+        كل من الرعاية التلطيفية ورعاية الـ Hospice تهدفان إلى تحسين جودة الحياة وتخفيف المعاناة، لكنهما تختلفان في التوقيت والأهداف.
+        <ul class="item-list">
+            <li><b>التوقيت:</b> التلطيفية تبدأ عند التشخيص | الـ Hospice تبدأ عندما يتوقف العلاج.</li>
+            <li><b>الهدف:</b> التلطيفية تهدف لتخفيف المعاناة | الـ Hospice تهدف لتوفير الراحة في نهاية الحياة.</li>
+            <li><b>الأهلية:</b> التلطيفية في أي مرحلة من المرض | الـ Hospice عندما يكون العمر المتوقع 6 أشهر أو أقل.</li>
+            <li><b>العلاج:</b> التلطيفية تكون جنبًا إلى جنب مع العلاج الشافي | الـ Hospice لا يوجد علاج شافي.</li>
+            <li><b>المكان:</b> التلطيفية في المستشفيات والعيادات والمنزل | الـ Hospice في المنزل أو وحدات الـ Hospice.</li>
+            <li><b>تركيز الفريق:</b> التلطيفية تركز على إدارة الأعراض | الـ Hospice تركز على رعاية نهاية الحياة ودعم الأسرة.</li>
+        </ul>
+    </div></div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> <div class="box-content">
+        الفرق الجوهري بينهم:
+        <ul class="item-list">
+            <li><b>الرعاية التلطيفية (Palliative):</b> بتبدأ من أول ما نعرف إن فيه مرض مزمن، وبتمشي مع العلاج العادي (الكيماوي مثلاً)، وهدفها المريض يعيش مرتاح.</li>
+            <li><b>رعاية الـ Hospice:</b> دي بتبدأ لما الدكاترة يقولوا إن العلاج مابقاش جايب نتيجة، وإن المريض قدامه 6 شهور أو أقل (في علم الغيب طبعاً)، هنا بنوقف العلاج الشافي ونركز بس إن أيامه الأخيرة تكون من غير وجع وبأحسن جودة حياة ممكنة.</li>
+        </ul>
+    </div></div>
+</section>
+<section class="topic-card">
+    <div class="topic-title">Differences between Palliative and Hospice Care | الاختلافات بين الرعاية التلطيفية ورعاية المحتضرين</div>
+    <div class="box en-box"><span class="box-label">English:</span> 
+        <div class="box-content">
+            <ul class="item-list">
+                <li>Timing: Palliative care starts with diagnosis, while Hospice starts after treatment stops.</li>
+                <li>Goal: Palliative care is to relieve suffering, while Hospice is for comfort at the end of life.</li>
+                <li>Eligibility: Palliative care is for any stage, while Hospice is for six months or less.</li>
+                <li>Treatment: Palliative care is alongside treatment, while Hospice is without curative treatment.</li>
+                <li>Location: Palliative care is in the hospital or home, while Hospice is often at home or in specialized units.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> 
+        <div class="box-content">
+            <ul class="item-list">
+                <li>التوقيت: الرعاية التلطيفية تبدأ مع التشخيص، بينما الـ Hospice تبدأ بعد توقف العلاج.</li>
+                <li>الهدف: التلطيفية لتخفيف المعاناة، والـ Hospice للراحة في نهاية الحياة.</li>
+                <li>الأهلية: التلطيفية لأي مرحلة، والـ Hospice لستة أشهر أو أقل.</li>
+                <li>العلاج: التلطيفية بجانب العلاج، والـ Hospice بدون علاج شافٍ.</li>
+                <li>المكان: التلطيفية بالمستشفى أو المنزل، والـ Hospice غالبًا بالمنزل أو وحدات متخصصة.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> 
+        <div class="box-content">
+            إيه الفرق بين الرعاية التلطيفية (Palliative) ورعاية المحتضرين (Hospice)؟
+            <ul class="item-list">
+                <li>الرعاية التلطيفية بتبدأ من أول ما المريض يتشخص بالمرض، لكن الـ Hospice بتبدأ لما العلاج يتوقف ويكون المريض في أيامه الأخيرة.</li>
+                <li>التلطيفية هدفها تخفف الوجع، لكن الـ Hospice هدفها توفر الراحة التامة في نهاية الحياة.</li>
+                <li>التلطيفية تنفع في أي وقت، لكن الـ Hospice بتتقدم للمرضى اللي متوقع يعيشوا 6 شهور أو أقل.</li>
+                <li>التلطيفية بتكون شغالة مع العلاج الأساسي للمرض، لكن الـ Hospice مفيهاش علاج بيشفي من المرض.</li>
+                <li>التلطيفية ممكن تكون في المستشفى أو البيت، لكن الـ Hospice غالباً بتكون في البيت أو مراكز متخصصة.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Nursing Role: Assessment and Diagnoses | دور التمريض: التقييم والتشخيصات التمريضية</div>
+    <div class="box en-box"><span class="box-label">English:</span> 
+        <div class="box-content">
+            <ol class="item-list">
+                <li>Assessment: Comprehensive assessment of pain, symptoms, psychological and spiritual distress using validated tools like the Numeric Pain Rating Scale and the Edmonton Symptom Assessment Scale.</li>
+            </ol>
+            <ol class="item-list">
+                <li>Nursing Diagnoses:
+                    <ul class="item-list">
+                        <li>Chronic Pain related to disease process</li>
+                        <li>Anxiety related to anticipation of death</li>
+                        <li>Impaired Comfort related to physical symptoms</li>
+                        <li>Spiritual Distress related to existential concerns</li>
+                        <li>Anticipatory Grieving related to terminal prognosis</li>
+                        <li>Caregiver Role Strain related to prolonged caregiving</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> 
+        <div class="box-content">
+            <ol class="item-list">
+                <li>التقييم: تقييم شامل للألم والأعراض والضغوط النفسية والروحية باستخدام أدوات قياس معتمدة مثل مقياس الألم العددي ومقياس أعراض إدمنتون.</li>
+            </ol>
+            <ol class="item-list">
+                <li>التشخيصات التمريضية:
+                    <ul class="item-list">
+                        <li>ألم مزمن ناتج عن المرض</li>
+                        <li>قلق مرتبط بتوقع الموت</li>
+                        <li>راحة متأثرة بالأعراض الجسدية</li>
+                        <li>ضيق روحي مرتبط بأسئلة وجودية</li>
+                        <li>حزن متوقع بسبب تشخيص نهائي</li>
+                        <li>إجهاد مقدم الرعاية بسبب طول فترة العناية</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> 
+        <div class="box-content">
+            دور الممرض هنا بيتقسم لحاجتين:
+            <ul class="item-list">
+                <li>أولاً التقييم: الممرض بيعمل فحص شامل لكل حاجة، الألم والأعراض الجسدية والنفسية وحتى الروحية، وبيستخدم مقاييس دقيقة زي مسطرة الألم (Numeric Pain Scale).</li>
+                <li>ثانياً التشخيص: الممرض بيحدد المشاكل اللي عند المريض زي:
+                    <ul class="item-list">
+                        <li>الوجع المستمر بسبب المرض.</li>
+                        <li>القلق والتوتر عشان الموت قرب.</li>
+                        <li>عدم الارتياح بسبب التعب الجسدي.</li>
+                        <li>الوجع النفسي والروحي والأسئلة الوجودية.</li>
+                        <li>الحزن اللي بيسبق الوفاة بسبب الحالة المتأخرة.</li>
+                        <li>التعب والإرهاق اللي بيحس بيه الشخص اللي بيرعى المريض (زي ابنه أو مراته).</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Nursing Interventions and Evaluation | التدخلات التمريضية والتقييم</div>
+    <div class="box en-box"><span class="box-label">English:</span> 
+        <div class="box-content">
+            <ol class="item-list">
+                <li>Nursing Interventions:
+                    <ul class="item-list">
+                        <li>Administer and evaluate analgesics (per WHO ladder)</li>
+                        <li>Provide non-pharmacological comfort (positioning, relaxation)</li>
+                        <li>Encourage expression of emotions</li>
+                        <li>Facilitate family communication</li>
+                        <li>Preserve dignity and privacy</li>
+                        <li>Support spiritual needs</li>
+                        <li>Collaborate with team for holistic care</li>
+                        <li>Prepare family for signs of approaching death (Cheyne-Stokes breathing, mottling, restlessness)</li>
+                    </ul>
+                </li>
+            </ol>
+            <ol class="item-list">
+                <li>Evaluation:
+                    <ul class="item-list">
+                        <li>Pain and discomfort reduced</li>
+                        <li>Anxiety alleviated</li>
+                        <li>Family understands care plan</li>
+                        <li>Peaceful death achieved</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> 
+        <div class="box-content">
+            <ol class="item-list">
+                <li>التدخلات التمريضية:
+                    <ul class="item-list">
+                        <li>إعطاء وتقييم فعالية مسكنات الألم وفق سلم منظمة الصحة العالمية</li>
+                        <li>توفير وسائل راحة غير دوائية (تغيير الوضعية، الاسترخاء)</li>
+                        <li>تشجيع المريض على التعبير عن مشاعره</li>
+                        <li>تعزيز التواصل الأسري</li>
+                        <li>الحفاظ على كرامة وخصوصية المريض</li>
+                        <li>دعم الاحتياجات الروحية</li>
+                        <li>التعاون مع الفريق لتقديم رعاية شاملة</li>
+                        <li>إعداد الأسرة لعلامات اقتراب الموت (تنفس شين-ستوكس، تبقع الجلد، القلق الحركي)</li>
+                    </ul>
+                </li>
+            </ol>
+            <ol class="item-list">
+                <li>التقييم:
+                    <ul class="item-list">
+                        <li>انخفاض الألم وعدم الارتياح</li>
+                        <li>تقليل القلق وتحسين التكيف العاطفي</li>
+                        <li>فهم الأسرة لخطة الرعاية</li>
+                        <li>تحقيق وفاة هادئة وكريمة</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> 
+        <div class="box-content">
+            الممرض بيعمل إيه عشان يساعد المريض؟
+            <ul class="item-list">
+                <li>بيدي مسكنات الألم ويشوف نتيجتها حسب نظام منظمة الصحة العالمية.</li>
+                <li>بيستخدم طرق تانية تريح المريض غير الأدوية، زي إنه يظبط وضعية جسمه أو يساعده يسترخي.</li>
+                <li>بيخلي المريض يتكلم ويطلع اللي جواه، وبيساعد الأهل يتواصلوا مع بعض.</li>
+                <li>بيحافظ جداً على كرامة المريض وخصوصيته، وبيهتم بالجانب الديني والروحي.</li>
+                <li>بيعرف الأهل إيه العلامات اللي بتقول إن الموت قرب، زي النهجان (تنفس شين-ستوكس) أو تغير لون الجلد.</li>
+            </ul>
+            وفي الآخر بنقيم الشغل ده:
+            <ul class="item-list">
+                <li>هل الوجع قل؟ هل القلق خف؟ هل الأهل فاهمين هنعمل إيه؟ وهل المريض توفى بسلام وهدوء؟</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Postmortem Care | الرعاية بعد الوفاة</div>
+    <div class="box en-box"><span class="box-label">English:</span> 
+        <div class="box-content">
+            <ul class="item-list">
+                <li>Confirm death according to institutional policy</li>
+                <li>Allow family time with the body</li>
+                <li>Respect religious rituals</li>
+                <li>Remove medical tubes if allowed</li>
+                <li>Clean and position the body</li>
+                <li>Document time and circumstances of death</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> 
+        <div class="box-content">
+            <ul class="item-list">
+                <li>تأكيد الوفاة وفق سياسة المؤسسة</li>
+                <li>منح الأسرة وقتاً مع الجثمان</li>
+                <li>احترام الطقوس الدينية</li>
+                <li>إزالة الأنابيب الطبية إذا سُمح بذلك</li>
+                <li>تنظيف وتنسيق الجثمان</li>
+                <li>توثيق وقت وملابسات الوفاة</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> 
+        <div class="box-content">
+            بعد ما الوفاة بتحصل، فيه خطوات لازم تتعمل:
+            <ul class="item-list">
+                <li>بنتأكد من الوفاة رسمياً حسب نظام المستشفى.</li>
+                <li>بندي فرصة ووقت للأهل يقعدوا مع المتوفي.</li>
+                <li>بنحترم كل الطقوس الدينية الخاصة بالمريض وأهله.</li>
+                <li>بنشيل أي خراطيم أو أنابيب طبية (لو مسموح بده).</li>
+                <li>بننظف الجسم ونخليه في وضعية مناسبة وشكل لائق.</li>
+                <li>بنكتب وبنسجل وقت الوفاة وكل الظروف اللي حصلت فيها.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+        </main>
+    </div>
+
+    <script>
+        let currentFont = 12;
+        let currentCols = 2;
+        let isEditable = false;
+        let allowSplit = false;
+
+        function changeFont(delta) {
+            currentFont = Math.max(8.5, Math.min(20, +(currentFont + delta).toFixed(1)));
+            document.documentElement.style.setProperty('--font-scale', currentFont + 'px');
+        }
+
+        function toggleCols() {
+            currentCols = currentCols === 2 ? 3 : (currentCols === 3 ? 1 : 2);
+            document.documentElement.style.setProperty('--cols', currentCols);
+            document.getElementById('colsBtn').textContent = 'الأعمدة (' + currentCols + ') 📐';
+        }
+
+        function toggleSplitMode() {
+            allowSplit = !allowSplit;
+            document.body.classList.toggle('allow-split', allowSplit);
+            const btn = document.getElementById('splitBtn');
+            btn.textContent = allowSplit ? '📑 وضع الضغط الأقصى' : '📄 فقرة كاملة بالصفحة';
+        }
+
+        function toggleSection(type) {
+            if (type === 'ar') {
+                const hidden = document.body.classList.toggle('hide-ar');
+                const btn = document.getElementById('toggleArBtn');
+                btn.classList.toggle('toggle-off', hidden);
+                btn.textContent = hidden ? 'الفصحى ✕' : 'الفصحى ✓';
+            } else {
+                const hidden = document.body.classList.toggle('hide-eg');
+                const btn = document.getElementById('toggleEgBtn');
+                btn.classList.toggle('toggle-off', hidden);
+                btn.textContent = hidden ? 'العامية ✕' : 'العامية ✓';
+            }
+        }
+
+        function filterCards(query) {
+            const q = (query || '').trim().toLowerCase();
+            const cards = document.querySelectorAll('.topic-card');
+            cards.forEach(card => {
+                const match = !q || card.innerText.toLowerCase().includes(q);
+                card.classList.toggle('search-hidden', !match);
+            });
+        }
+
+        function toggleEdit() {
+            isEditable = !isEditable;
+            const area = document.getElementById('printableArea');
+            const btn = document.getElementById('editBtn');
+            const saveBtn = document.getElementById('saveHtmlBtn');
+            area.contentEditable = isEditable;
+            if (isEditable) {
+                btn.textContent = '✅ إنهاء التعديل';
+                btn.style.background = '#dc2626';
+                area.style.outline = '2px dashed #8b5cf6';
+                saveBtn.style.display = 'inline-block';
+            } else {
+                btn.textContent = '✏️ تعديل';
+                btn.style.background = '#8b5cf6';
+                area.style.outline = 'none';
+            }
+        }
+
+        function saveEditedHTML() {
+            const area = document.getElementById('printableArea');
+            const prevEditable = area.contentEditable;
+            area.contentEditable = false;
+            area.style.outline = 'none';
+            const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            area.contentEditable = prevEditable;
+
+            const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = "Hospice and Palliative Care تمريض مسنين _معدل.html";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadDirectPDF() {
+            const element = document.getElementById('printableArea');
+            const opt = {
+                margin:       [5, 5, 5, 5],
+                filename:     "Hospice and Palliative Care تمريض مسنين .pdf",
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, letterRendering: true },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['css', 'legacy'], avoid: ['.topic-card', '.box', '.topic-title', 'li'] }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+</html>
