@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تمريض مسنين  Health Promotion of the Elderly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --font-scale: 12px;
+            --cols: 2;
+            --header-1: #0f4c81;
+            --header-2: #1b6ca8;
+            --en-bg: #f8fafc;
+            --en-border: #2563eb;
+            --ar-bg: #f0fdf4;
+            --ar-border: #16a34a;
+            --eg-bg: #fffbeb;
+            --eg-border: #d97706;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #e2e8f0;
+            color: #1e293b;
+            padding: 8px;
+            line-height: 1.48;
+            font-size: var(--font-scale);
+        }
+        .toolbar {
+            background: #1e293b;
+            color: #fff;
+            padding: 9px 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            position: sticky;
+            top: 5px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .tool-btn {
+            background: #3b82f6;
+            color: #fff;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: opacity 0.2s, background 0.2s;
+        }
+        .tool-btn:hover { opacity: 0.9; }
+        .tool-btn.pdf-btn { background: #10b981; }
+        .tool-btn.print-btn { background: #f59e0b; color: #111827; }
+        .tool-btn.edit-btn { background: #8b5cf6; }
+        .tool-btn.save-btn { background: #0ea5e9; display: none; }
+        .tool-btn.toggle-off { background: #475569; opacity: 0.75; }
+        .search-input {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 12px;
+            width: 170px;
+        }
+        .search-input::placeholder { color: #94a3b8; }
+
+        #printableArea {
+            background: #ffffff;
+            padding: 8px;
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        .main-header {
+            background: linear-gradient(135deg, var(--header-1), var(--header-2));
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .main-header h1 {
+            font-size: 1.3em;
+            margin: 0;
+        }
+        .header-side-box {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-right: 4px solid #fde047;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #fef9c3;
+            max-width: 55%;
+            line-height: 1.35;
+        }
+
+        /* استغلال الصفحة بالكامل بدون فراغات مهدرة */
+        .two-column-grid {
+            column-count: var(--cols);
+            column-gap: 8px;
+            column-fill: auto;
+            width: 100%;
+        }
+        .topic-card {
+            background: #fff;
+            border-radius: 6px;
+            padding: 7px 9px;
+            margin-bottom: 7px;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid var(--header-2);
+            display: block;
+            width: 100%;
+            /* منع تقطيع الفقرة بين صفحتين: لو مش هتكفي تنزل كاملة في الصفحة الجديدة */
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        body.allow-split .topic-card {
+            break-inside: auto;
+            page-break-inside: auto;
+        }
+        .topic-title {
+            font-size: 1.04em;
+            font-weight: 800;
+            color: var(--header-1);
+            margin-bottom: 5px;
+            padding-bottom: 3px;
+            border-bottom: 1px dashed #cbd5e1;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+        .box {
+            padding: 5px 8px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            font-size: 0.96em;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .box:last-child { margin-bottom: 0; }
+        .box-label {
+            font-weight: 800;
+            font-size: 0.86em;
+            display: inline-block;
+            margin-left: 4px;
+            margin-bottom: 2px;
+        }
+        .box-content {
+            display: inline;
+        }
+        .list-lead {
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        /* تنسيق القوائم والتعداد (سطر تحت سطر بوضوح) */
+        .box ol,
+        .box ul,
+        .item-list {
+            display: block;
+            margin: 4px 0 2px 0;
+            padding-right: 18px;
+            padding-left: 0;
+            list-style-position: outside;
+        }
+        .en-box ol,
+        .en-box ul,
+        .en-box .item-list {
+            padding-right: 0;
+            padding-left: 20px;
+        }
+        .box li {
+            display: list-item;
+            margin-bottom: 3px;
+            line-height: 1.45;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .box li:last-child {
+            margin-bottom: 0;
+        }
+        .box ol li::marker {
+            font-weight: 800;
+        }
+
+        .en-box {
+            background-color: var(--en-bg);
+            border-left: 3px solid var(--en-border);
+            color: #0f172a;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            line-height: 1.38;
+        }
+        .en-box .box-label {
+            color: var(--en-border);
+            margin-left: 0;
+            margin-right: 4px;
+        }
+        .ar-box {
+            background-color: var(--ar-bg);
+            border-right: 3px solid var(--ar-border);
+            color: #064e3b;
+        }
+        .ar-box .box-label { color: var(--ar-border); }
+        .eg-box {
+            background-color: var(--eg-bg);
+            border-right: 3px solid var(--eg-border);
+            color: #78350f;
+        }
+        .eg-box .box-label { color: var(--eg-border); }
+
+        body.hide-ar .ar-box { display: none !important; }
+        body.hide-eg .eg-box { display: none !important; }
+        .topic-card.search-hidden { display: none !important; }
+
+        @media (max-width: 768px) {
+            .two-column-grid { column-count: 1; }
+            .header-side-box { max-width: 100%; }
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 5mm;
+        }
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            html, body {
+                width: 100%;
+                background: #fff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .toolbar { display: none !important; }
+            #printableArea {
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                border-radius: 0 !important;
+            }
+            .two-column-grid {
+                column-count: var(--cols);
+                column-gap: 6px;
+                column-fill: auto;
+                width: 100% !important;
+            }
+            .topic-card {
+                margin-bottom: 5px;
+                padding: 5px 7px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <strong>⚙️ التحكم:</strong>
+            <button type="button" class="tool-btn" onclick="changeFont(-0.5)">خط أصغر ➖</button>
+            <button type="button" class="tool-btn" onclick="changeFont(0.5)">خط أكبر ➕</button>
+            <button type="button" class="tool-btn" id="colsBtn" onclick="toggleCols()">الأعمدة (2) 📐</button>
+            <button type="button" class="tool-btn" id="splitBtn" onclick="toggleSplitMode()" title="تبديل بين إبقاء الفقرة كاملة في الصفحة أو أقصى ضغط للورق">📄 فقرة كاملة بالصفحة</button>
+            <button type="button" class="tool-btn" id="toggleArBtn" onclick="toggleSection('ar')">الفصحى ✓</button>
+            <button type="button" class="tool-btn" id="toggleEgBtn" onclick="toggleSection('eg')">العامية ✓</button>
+        </div>
+        <div class="toolbar-group">
+            <input type="text" class="search-input" id="searchInput" placeholder="🔍 ابحث في المحاضرة..." oninput="filterCards(this.value)">
+            <button type="button" class="tool-btn edit-btn" id="editBtn" onclick="toggleEdit()">✏️ تعديل</button>
+            <button type="button" class="tool-btn save-btn" id="saveHtmlBtn" onclick="saveEditedHTML()">💾 حفظ التعديلات</button>
+            <button type="button" class="tool-btn print-btn" onclick="window.print()">🖨️ طباعة / PDF (الأفضل)</button>
+            <button type="button" class="tool-btn pdf-btn" onclick="downloadDirectPDF()">📥 PDF مباشر</button>
+        </div>
+    </div>
+
+    <div id="printableArea">
+        <header class="main-header">
+            <h1>تمريض مسنين  Health Promotion of the Elderly</h1>
+            <div class="header-side-box" title="يمكنك تعديل هذا النص بالضغط على زر تعديل النص بالأعلى">BY: BLACK ARCHIVE <br> بسم الله، اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحزن إذا شئت سهلاً.</div>
+        </header>
+        <main class="two-column-grid">
+            
+
+<section class="topic-card">
+    <div class="topic-title">Introduction to Health Promotion | مقدمة في تعزيز الصحة</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            <ul class="item-list">
+                <li>Health is not valued until the moment it is affected and a disease occurs.</li>
+                <li>Health is a fundamental human right and it is highly individualized experience.</li>
+                <li>To improve the concept of health, each individual in society must take responsibility and incorporate the healthy life styles into their daily routine.</li>
+            </ul>
+            <strong>Definition of health promotion:</strong>
+            <ul class="item-list">
+                <li>Health promotion is the science and art of helping people change their lifestyle to move toward a state of optimal health.</li>
+                <li>Or it is the process of enabling individuals and communities to increase control over factors that influence their health and well-being.</li>
+                <li>So the focus of health promotion is changing pattern of behavior to promote health.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            <ul class="item-list">
+                <li>لا يُقدّر الإنسان قيمة الصحة إلا عندما تتأثر ويحدث المرض.</li>
+                <li>الصحة حق أساسي من حقوق الإنسان وهي تجربة شخصية تختلف من فرد لآخر.</li>
+                <li>ولتعزيز مفهوم الصحة يجب على كل فرد في المجتمع تحمل المسؤولية ودمج أنماط الحياة الصحية في روتينه اليومي.</li>
+            </ul>
+            <strong>تعريف تعزيز الصحة:</strong>
+            <ul class="item-list">
+                <li>تعزيز الصحة هو علم وفن مساعدة الناس على تغيير نمط حياتهم للتقدم نحو حالة الصحة المثلى.</li>
+                <li>أو هو عملية تمكين الأفراد والمجتمعات من زيادة التحكم في العوامل التي تؤثر في صحتهم ورفاههم.</li>
+                <li>لذا يتركز تعزيز الصحة على تغيير أنماط السلوك من أجل تحسين الصحة.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            <ul class="item-list">
+                <li>الصحة دي نعمة كبيرة مش بنحس بقيمتها غير لما بنمرض أو نتعب.</li>
+                <li>الصحة حق لكل إنسان، وكل واحد فينا بيعيش التجربة دي بشكل مختلف عن التاني.</li>
+                <li>عشان نحسن صحتنا، لازم كل واحد فينا يشيل المسؤولية ويخلي العادات الصحية جزء أساسي من يومه.</li>
+                <li>يعني إيه "تعزيز الصحة"؟ ده علم وفن بيساعد الناس تغير طريقتها في الحياة عشان يوصلوا لأفضل حالة صحية ممكنة.</li>
+                <li>وممكن نقول إنه "تمكين" للناس والمجتمع عشان يقدروا يتحكموا في الحاجات اللي بتأثر على صحتهم، والهدف الأساسي هو تغيير السلوكيات الغلط لسلوكيات صح.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Objectives of Health Promotion in the Elderly | أهداف تعزيز الصحة عند المسنين</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            <ul class="item-list">
+                <li>Increase quality and years of healthy life.</li>
+                <li>Maintain function.</li>
+                <li>Eliminate health problems (Health promotion focuses on preventing diseases and injuries before they occur by promoting healthy behaviors).</li>
+                <li>Extend life expectancy (decrease the premature mortality caused by chronic and acute diseases).</li>
+                <li>Empowerment and Personal Responsibility: Health promotion empowers individuals to take charge of their own health.</li>
+                <li>By providing information, resources, and skills, it enables individuals to make informed decisions and engage in behaviors that promote their well-being.</li>
+                <li>This fosters a sense of personal responsibility and control over one's health outcomes.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            <ul class="item-list">
+                <li>زيادة جودة الحياة وعدد سنوات العيش بصحة جيدة.</li>
+                <li>المحافظة على الوظائف الجسدية والقدرات اليومية.</li>
+                <li>الحد من المشكلات الصحية؛ إذ يركّز تعزيز الصحة على الوقاية من الأمراض والإصابات قبل حدوثها عن طريق تشجيع السلوكيات الصحية.</li>
+                <li>إطالة متوسط العمر المتوقع من خلال تقليل الوفيات المبكرة الناتجة عن الأمراض المزمنة والحادة.</li>
+                <li>التمكين وتحمل المسؤولية الشخصية: يساعد تعزيز الصحة الأفراد على تولي زمام مسؤولية صحتهم.</li>
+                <li>فمن خلال تزويدهم بالمعلومات والموارد والمهارات يستطيعون اتخاذ قرارات واعية وممارسة سلوكيات تُحسّن رفاههم.</li>
+                <li>ويسهم ذلك في تنمية شعور بالمسؤولية الشخصية والسيطرة على النتائج الصحية.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            <p>إحنا ليه بنهتم بتعزيز صحة كبار السن؟ عشان كذا هدف:</p>
+            <ul class="item-list">
+                <li>نخلي حياتهم أحسن ويعيشوا سنين أكتر وهما في صحة كويسة.</li>
+                <li>نحافظ على قدرتهم إنهم يقوموا بمهامهم اليومية ويتحركوا من غير مساعدة.</li>
+                <li>نمنع المشاكل الصحية والأمراض والإصابات قبل ما تحصل أصلاً عن طريق العادات الصحية.</li>
+                <li>نقلل حالات الوفاة المبكرة اللي بتحصل بسبب الأمراض المزمنة أو المفاجئة.</li>
+                <li>"التمكين": يعني ندي للمسن المعلومات والأدوات اللي تخليه هو اللي مسيطر على صحته وعارف ياخد قرارات صح تفيده، وده بيزود عنده الإحساس بالمسؤولية تجاه نفسه.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Approaches to Health Promotion (1 &amp; 2) | مداخل تعزيز الصحة (١ و ٢)</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            <ol class="item-list">
+                <li>
+                    <strong>Preventive Medical approach:</strong>
+                    <ul class="item-list">
+                        <li>This approach focuses on reducing morbidity and mortality.</li>
+                        <li>Activity is focused on whole populations or high-risk groups.</li>
+                        <li>This type of health promotion seeks to increase clinical interventions to prevent disease and early death.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Behavior change approach:</strong>
+                    <ul class="item-list">
+                        <li>Making healthy choices can be complicated and requires self-motivation.</li>
+                        <li>A behavioral approach to health aims to inspire individuals to adopt healthy lifestyle behaviors, to use preventive health services, and to take responsibility for their own health.</li>
+                        <li>For example, health campaigns promote quitting smoking, adopting a healthy diet.</li>
+                        <li>This method is focused on individuals although mass communication means may be used to reach them (Communication, motivation).</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            <ol class="item-list">
+                <li>
+                    <strong>المدخل الطبي الوقائي:</strong>
+                    <ul class="item-list">
+                        <li>يركّز هذا المدخل على خفض معدلات الإمراضة والوفيات.</li>
+                        <li>ويُوجَّه التدخل إلى عموم السكان أو الفئات الأكثر عرضة للخطر.</li>
+                        <li>ويهدف هذا النوع من تعزيز الصحة إلى زيادة التدخلات السريرية للوقاية من المرض والوفاة المبكرة.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>مدخل تغيير السلوك:</strong>
+                    <ul class="item-list">
+                        <li>اتخاذ اختيارات صحية قد يكون معقداً ويحتاج إلى دافع ذاتي.</li>
+                        <li>ويهدف هذا المدخل إلى تحفيز الأفراد لتبنّي أنماط حياة صحية، واستخدام الخدمات الوقائية، وتحمل مسؤولية صحتهم.</li>
+                        <li>ومن أمثلته الحملات التي تشجع على الإقلاع عن التدخين واتباع نظام غذائي صحي.</li>
+                        <li>ويركّز هذا الأسلوب على الأفراد مع الاستعانة بوسائل الاتصال الجماهيري للتوعية والتحفيز.</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            <p>عندنا كذا طريقة (مدخل) عشان نعزز الصحة:</p>
+            <ol class="item-list">
+                <li>
+                    <strong>الطريقة الطبية الوقائية:</strong>
+                    <ul class="item-list">
+                        <li>دي هدفها تقلل نسبة الأمراض والوفيات.</li>
+                        <li>بنهتم فيها بالمجتمع كله أو بالناس اللي معرضة للخطر أكتر من غيرها.</li>
+                        <li>بتعتمد على التدخلات الطبية عشان نمنع المرض قبل ما يجي.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>طريقة تغيير السلوك:</strong>
+                    <ul class="item-list">
+                        <li>إن الواحد يغير عاداته دي حاجة مش سهلة ومحتاجة تشجيع من جواه.</li>
+                        <li>هنا بنحاول نشجع الشخص إنه يختار أسلوب حياة صحي، ويروح يكشف وقائي، ويشيل مسؤولية صحته.</li>
+                        <li>زي حملات "بطل سجاير" أو "كل أكل صحي".</li>
+                        <li>التركيز هنا بيكون على الفرد نفسه، وبنستخدم التلفزيون أو السوشيال ميديا عشان نوصل للناس ونشجعهم.</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Approaches to Health Promotion (3 &amp; 4) | مداخل تعزيز الصحة (٣ و ٤)</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            <ol class="item-list" start="3">
+                <li>
+                    <strong>Educational approach:</strong>
+                    <ul class="item-list">
+                        <li>The purpose of the educational approach is to provide information and facts, and to develop relevant skills so that individuals can make knowledgeable choices about their health.</li>
+                        <li>This approach is different from the behavioral approach. It is not intended to motivate people to move in certain directions.</li>
+                        <li>It is based on personal choice regardless of whether the choices made are agreeable to the healthcare promoter.</li>
+                        <li>This can be accomplished through distribution of materials that contain health information, presentation of health topics, and counseling (Communication, mass media and group discussion).</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Societal change approach:</strong>
+                    <ul class="item-list">
+                        <li>Rather than changing the conduct of individuals, the social change approach is concerned with adjusting the physical, social, and economic environment to create enabling environment for building health promotion capacity.</li>
+                        <li>Examples include increasing the number of parks and greenways within a community, putting up signs that promotes the use of walking and biking paths, and increasing the supply of fresh, healthy food in community.</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            <ol class="item-list" start="3">
+                <li>
+                    <strong>المدخل التعليمي:</strong>
+                    <ul class="item-list">
+                        <li>يهدف المدخل التعليمي إلى تزويد الأفراد بالمعلومات والحقائق وتنمية المهارات اللازمة لاتخاذ قرارات صحية واعية.</li>
+                        <li>ويختلف عن مدخل تغيير السلوك؛ فهو لا يفرض اتجاهاً معيناً بل يترك القرار للشخص نفسه.</li>
+                        <li>ويرتكز على حرية الاختيار الشخصي حتى وإن لم تتفق اختيارات الفرد مع ما يفضّله مقدّم الرعاية.</li>
+                        <li>ويتحقق ذلك عبر نشر مواد تثقيفية، وتقديم محاضرات صحية، وجلسات إرشاد فردية أو جماعية باستخدام وسائل الاتصال المختلفة.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>مدخل التغيير المجتمعي:</strong>
+                    <ul class="item-list">
+                        <li>بدلاً من التركيز على سلوك الفرد، يهتم هذا المدخل بتعديل البيئة المادية والاجتماعية والاقتصادية لتهيئة بيئة داعمة لتعزيز الصحة.</li>
+                        <li>ومن أمثلته زيادة عدد الحدائق والمسارات الخضراء، ووضع لافتات تشجع المشي وركوب الدراجات، وتحسين توافر الأغذية الطازجة والصحية في المجتمع.</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            <ol class="item-list" start="3">
+                <li>
+                    <strong>الطريقة التعليمية:</strong>
+                    <ul class="item-list">
+                        <li>هنا إحنا بندي للناس المعلومات والحقائق ونعلمهم مهارات، عشان هما اللي يختاروا صح لنفسهم.</li>
+                        <li>دي بتفرق عن "تغيير السلوك" في إننا مش بنجبر حد يمشي في طريق معين، إحنا بنسيب القرار ليه هو.</li>
+                        <li>بتحترم حرية الشخص حتى لو اختياره مش عاجب الدكتور أو الممرض.</li>
+                        <li>بنعمل ده عن طريق توزيع بروشورات، أو محاضرات، أو قعدات دردشة وتوعية.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>طريقة التغيير المجتمعي:</strong>
+                    <ul class="item-list">
+                        <li>بدل ما نركز على الشخص لوحده، بنحاول نغير البيئة اللي حواليه (اجتماعياً ومادياً واقتصادياً) عشان نساعده يعيش صح.</li>
+                        <li>زي مثلاً إننا نكتر الجناين والمساحات الخضراء، ونعمل طرق للمشي والعجل، ونوفر أكل صحي وطازة في المنطقة بأسعار كويسة.</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Components of Health Promotion | مكونات تعزيز الصحة</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            <strong>Components of health promotion for the elderly:</strong>
+            <ul class="item-list">
+                <li>Nutrition.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            <strong>مكوّنات تعزيز الصحة عند المسنين:</strong>
+            <ul class="item-list">
+                <li>التغذية.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            <strong>إيه هي الحاجات اللي بنشتغل عليها عشان نعزز صحة المسن؟</strong>
+            <ul class="item-list">
+                <li>أول حاجة وأهم حاجة هي "التغذية" (الأكل الصحي).</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<section class="topic-card">
+    <div class="topic-title">Health Maintenance and Nutrition in Older Adults<br>الحفاظ على الصحة والتغذية عند المسنين</div>
+    <div class="box en-box"><span class="box-label">English:</span> <div class="box-content">
+        <ul class="item-list">
+            <li>Exercise.</li>
+            <li>Rest &amp; sleep.</li>
+            <li>Periodic medical check up.</li>
+            <li>High risk behavior.</li>
+            <li>Spiritual well-being.</li>
+            <li>Psychosocial well-being.</li>
+        </ul>
+        1 - Nutrition in older adults<br>
+        Nutritional needs in older adults may be affected by normal physiological changes associated with ageing, psychosocial and environment factors that affect nutrition.
+        <br>Healthy diet for older adult:<br>
+        Staying physically and mentally active is important to all older adults.
+    </div></div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> <div class="box-content">
+        <ul class="item-list">
+            <li>التمرين البدني.</li>
+            <li>الراحة والنوم.</li>
+            <li>الفحص الطبي الدوري.</li>
+            <li>ضبط السلوكيات عالية الخطورة.</li>
+            <li>الصحة الروحية.</li>
+            <li>الصحة النفسية والاجتماعية.</li>
+        </ul>
+        ١ - التغذية عند المسنين<br>
+        تتأثر الاحتياجات الغذائية لدى المسنين بالتغيرات الفسيولوجية الطبيعية المرتبطة بالعمر، إضافة إلى العوامل النفسية والاجتماعية والبيئية.<br>
+        نظام غذائي صحي للمسن:<br>
+        من المهم أن يظل المسن نشيطًا بدنيًا وذهنيًا.
+    </div></div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> <div class="box-content">
+        عشان المسن يحافظ على صحته، فيه كذا حاجة لازم ياخد باله منها:
+        <ul class="item-list">
+            <li>الرياضة والحركة.</li>
+            <li>إنه ياخد كفايته من الراحة والنوم.</li>
+            <li>يعمل كشف طبي وتحاليل بانتظام.</li>
+            <li>يبعد عن أي سلوكيات خطر على صحته.</li>
+            <li>يهتم بالجانب الروحي والنفسي والاجتماعي.</li>
+        </ul>
+        وبالنسبة للتغذية:
+        <ul class="item-list">
+            <li>احتياجات جسم المسن للأكل بتتغير بسبب كبر السن، وكمان حالته النفسية والبيئة اللي عايش فيها بتأثر على أكله.</li>
+            <li>أهم حاجة في النظام الغذائي إنه يساعده يفضل نشيط جسمانياً وعقلياً.</li>
+        </ul>
+    </div></div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Dietary Components: Fat and Carbohydrates<br>مكونات النظام الغذائي: الدهون والكربوهيدرات</div>
+    <div class="box en-box"><span class="box-label">English:</span> <div class="box-content">
+        A diet for an elderly person that considers his or her nutritional requirements, energy needs and dietary restrictions should be planned.<br>
+        Fat:<br>
+        <ul class="item-list">
+            <li>Elderly people should consume low-fat foods, particularly when it comes to meat and dairy.</li>
+            <li>Replace red meat with lean white meats, poultry and fish.</li>
+            <li>The total fat intake should be limited to 30% or less of the total calorie intake.</li>
+        </ul>
+        Carbohydrates:<br>
+        <ul class="item-list">
+            <li>The adequate intake of CHO helps to maintain normal levels for blood glucose and prevent the breakdown of tissue protein.</li>
+            <li>Under most conditions, CHO provides at least 50% of the total calorie intake.</li>
+            <li>The food containing complex CHO like vegetables, grains and fruits usually contains other nutrients such as minerals and vitamins, which makes them more nutritious than foods containing simple CHO like table sugar, honey, and candy.</li>
+        </ul>
+    </div></div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> <div class="box-content">
+        ويجب وضع نظام غذائي يراعي احتياجاته الغذائية والطاقة وأي قيود صحية.<br>
+        الدهون:<br>
+        <ul class="item-list">
+            <li>يُفضّل أن يتناول المسن أطعمة قليلة الدسم خصوصًا اللحوم ومنتجات الألبان.</li>
+            <li>ويُنصح باستبدال اللحوم الحمراء بلحوم بيضاء خالية من الدهون، والدواجن، والأسماك.</li>
+            <li>ألا تتجاوز الدهون ٣٠٪ من إجمالي السعرات.</li>
+        </ul>
+        الكربوهيدرات:<br>
+        <ul class="item-list">
+            <li>يساعد تناول كمية كافية من الكربوهيدرات في الحفاظ على مستوى سكر الدم ومنع تكسّر البروتينات في الجسم.</li>
+            <li>وفي العادة يجب أن توفّر الكربوهيدرات نحو ٥٠٪ أو أكثر من إجمالي السعرات.</li>
+            <li>وتُعد الأغذية الغنية بالكربوهيدرات المعقدة مثل الخضروات والحبوب والفواكه أفضل غذائيًا من السكريات البسيطة كالسكر والعسل والحلوى؛ لأنها تحتوي على معادن وفيتامينات.</li>
+        </ul>
+    </div></div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> <div class="box-content">
+        لازم نخطط أكل المسن بحيث يناسب طاقته وحالته الصحية:
+        <ul class="item-list">
+            <li><b>الدهون:</b> لازم يقلل منها، خصوصاً في اللحمة واللبن. الأحسن ياكل سمك وفراخ ولحمة حمرا من غير دهون، والدهون عموماً متزيدش عن تلت أكله (30%).</li>
+            <li><b>الكربوهيدرات (النشويات والسكريات):</b> مهمة جداً عشان تظبط السكر في الدم وتحمي بروتين الجسم إنه يتكسر.</li>
+            <li>لازم تمثل نص أكله (50%)، والأفضل ياكل "كربوهيدرات معقدة" زي الخضار والفاكهة والحبوب الكاملة لأن فيها فيتامينات، ويبعد عن السكر والعسل والحلويات (الكربوهيدرات البسيطة).</li>
+        </ul>
+    </div></div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Protein and Fluids Intake<br>البروتين واحتياجات السوائل</div>
+    <div class="box en-box"><span class="box-label">English:</span> <div class="box-content">
+        Protein:<br>
+        <ul class="item-list">
+            <li>The current recommended dietary allowance (RDA) for dietary protein intake in older adults is 0.8 g/kg of body weight per day.</li>
+            <li>For older adults, this requirement increases to 1.0 gram/kilogram body weight in cases of wound healing, pressure ulcers and infection, even more is needed.</li>
+        </ul>
+        Fluids and water intake:<br>
+        <ul class="item-list">
+            <li>Older adults are at risk for dehydration due to age associated decline in thirst sensation, inadequate fluid intake, and excessive fluid loss.</li>
+            <li>The recommended amount of fluid per day for older adult is 1.2 liters to 3.1 liters per day.</li>
+        </ul>
+    </div></div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> <div class="box-content">
+        البروتين:<br>
+        <ul class="item-list">
+            <li>الكمية الموصى بها حاليًا من البروتين للمسنين تبلغ حوالي 0.8 جم/كجم من وزن الجسم يوميًا.</li>
+            <li>وقد ترتفع الحاجة إلى نحو 1.0 جم/كجم في حالات التئام الجروح وقرح الفراش والعدوى، بل قد يحتاج لأكثر من ذلك.</li>
+        </ul>
+        السوائل والماء:<br>
+        <ul class="item-list">
+            <li>المسنون أكثر عرضة للجفاف بسبب ضعف الإحساس بالعطش وقلة شرب السوائل أو زيادة فقدها.</li>
+            <li>وتتراوح الكمية الموصى بها يوميًا تقريبًا بين ١.٢ – ٣.١ لتر حسب الحالة.</li>
+        </ul>
+    </div></div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> <div class="box-content">
+        <ul class="item-list">
+            <li><b>البروتين:</b> المسن محتاج حوالي 0.8 جرام لكل كيلو من وزنه كل يوم. لكن لو عنده جرح بيلم، أو قرح فراش، أو عدوى، الكمية دي لازم تزيد لـ 1 جرام أو أكتر عشان جسمه يخف.</li>
+            <li><b>المية والسوائل:</b> المسنين بيجيلهم جفاف بسرعة لأنهم مبيحسوش بالعطش زي زمان، أو مبيشربوش كفاية.</li>
+            <li>المفروض يشربوا في اليوم من لتر وشوية لحد 3 لتر مية وسوائل.</li>
+        </ul>
+    </div></div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Vitamins and Minerals (E, B12, Calcium)<br>الفيتامينات والمعادن (هـ، ب12، الكالسيوم)</div>
+    <div class="box en-box"><span class="box-label">English:</span> <div class="box-content">
+        <ul class="item-list">
+            <li>Vitamin E: It may have a potential role in the prevention of Alzheimer's disease. Sources include whole grains, peanuts, nuts, vegetable oils, and seeds.</li>
+            <li>Vitamin B12: As we age, the amount of the chemical needed to absorb vitamin B12 decreases. Older adults are advised to eat foods rich in vitamin B12 regularly, including meat, poultry, fish, eggs and dairy. Vitamin B12 is very important for the formation of red blood cells, and a lack of it can lead to anemia.</li>
+            <li>Calcium: It is very important for proper mineralization of bone and plays an important role in blood and cardiac function. The recommended dietary allowance for calcium for person 60 years and above is 1200 mg/day.</li>
+        </ul>
+    </div></div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> <div class="box-content">
+        <ul class="item-list">
+            <li>فيتامين (هـ): قد يسهم في الوقاية من مرض ألزهايمر، ومصادره الحبوب الكاملة والمكسرات والزيوت النباتية والبذور.</li>
+            <li>فيتامين ب12: تقل قدرة الجسم على امتصاصه مع التقدم في السن. لذا يُنصح المسن بتناول أغذية غنية به مثل اللحوم، والدواجن، والأسماك، والبيض، ومنتجات الألبان. وهو ضروري لتكوين كريات الدم الحمراء، ونقصه يؤدي إلى الأنيميا.</li>
+            <li>الكالسيوم: ضروري لتكوين العظام ووظيفته مهمة للدورة الدموية وأداء القلب. وتبلغ الكمية الموصى بها لمن هم فوق ٦٠ عامًا حوالي ١٢٠٠ مجم/يوم.</li>
+        </ul>
+    </div></div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> <div class="box-content">
+        <ul class="item-list">
+            <li><b>فيتامين هـ (Vitamin E):</b> مهم عشان بيحمي من ألزهايمر، وموجود في المكسرات والزيوت والحبوب.</li>
+            <li><b>فيتامين ب12:</b> مع السن، الجسم مبيعرفش يمتصه كويس. لازم المسن ياكل لحوم وبيض ولبن عشان الفيتامين ده هو اللي بيصنع كرات الدم الحمراء، ولو نقص هيعمل أنيميا.</li>
+            <li><b>الكالسيوم:</b> مهم جداً للعضم وعشان القلب والدورة الدموية يشتغلوا صح. المسن اللي فوق الـ 60 محتاج 1200 مجم كل يوم.</li>
+        </ul>
+    </div></div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Vitamins (D, K) and Fiber<br>فيتامينات (د، ك) والألياف</div>
+    <div class="box en-box"><span class="box-label">English:</span> <div class="box-content">
+        <ul class="item-list">
+            <li>Vitamin D: It is necessary for calcium absorption, building healthy bones, and preventing bone mass loss. The current recommended dietary allowance for vitamin D is 10 ug/day (400 IU) between 50 and 70 years, and 15 ug/day (600 IU) over 70 years.</li>
+            <li>Vitamin K: It is essential for blood clotting and may have a role in enhancing bone density. The current RDA for vitamin K is 120 ug/day for men and 90 ug/day for women.</li>
+            <li>Fiber: A diet high in fiber and fluids helps prevents constipation and may protect against chronic disease. The older adult over 50 should take at least 21 g of fiber daily. High-fiber foods include whole-grain cereals and breads, legumes, fresh fruits and vegetables.</li>
+        </ul>
+    </div></div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> <div class="box-content">
+        <ul class="item-list">
+            <li>فيتامين (د): ضروري لامتصاص الكالسيوم وبناء عظام سليمة والوقاية من هشاشتها. والكمية الموصى بها تقريبًا ١٠ ميكروجرام (٤٠٠ وحدة) بين ٥٠ – ٧٠ عامًا، و ١٥ ميكروجرام (٦٠٠ وحدة) بعد السبعين.</li>
+            <li>فيتامين (ك): ضروري لتجلط الدم وربما يزيد كثافة العظام، وتبلغ الكمية الموصى بها تقريبًا ١٢٠ ميكروجرام للرجال و ٩٠ للنساء.</li>
+            <li>الألياف: النظام الغني بالألياف والسوائل يساعد على الوقاية من الإمساك وبعض الأمراض المزمنة. ويُفضّل أن يتناول من هم فوق الخمسين نحو ٢١ جم ألياف يوميًا من الحبوب الكاملة والبقوليات والخضروات والفواكه.</li>
+        </ul>
+    </div></div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> <div class="box-content">
+        <ul class="item-list">
+            <li><b>فيتامين د:</b> هو اللي بيخلي الجسم يمتص الكالسيوم ويحمي العضم من الهشاشة. الجرعة 400 وحدة لو السن بين 50 و 70، وبتزيد لـ 600 وحدة بعد الـ 70.</li>
+            <li><b>فيتامين ك:</b> مهم عشان تجلط الدم وصحة العضم. الرجالة محتاجين 120 ميكروجرام والستات 90.</li>
+            <li><b>الألياف:</b> مهمة جداً عشان تمنع الإمساك وتحمي من الأمراض المزمنة. لازم المسن ياخد 21 جرام ألياف في اليوم، ودي موجودة في العيش الأسمر، البقوليات، الخضار، والفاكهة.</li>
+        </ul>
+    </div></div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Exercise and Physical Health Benefits<br>التمرين البدني والفوائد الصحية</div>
+    <div class="box en-box"><span class="box-label">English:</span> <div class="box-content">
+        2 - Exercise<br>
+        Exercise is consistently identified as one of the most significant health needs in the lives of the older adults.<br>
+        Physical health benefits:<br>
+        <ul class="item-list">
+            <li>Exercise helps older adults maintain or lose weight by increasing metabolism and building muscle mass.</li>
+            <li>Exercise reduces the impact of illness and chronic disease.</li>
+            <li>It improves immune function, heart function, blood pressure, bone density, and digestive functioning.</li>
+        </ul>
+    </div></div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> <div class="box-content">
+        ٢ - التمرين البدني<br>
+        يُصنَّف النشاط البدني باستمرار كأحد أهم احتياجات المسنين الصحية.<br>
+        الفوائد البدنية:<br>
+        <ul class="item-list">
+            <li>يساعد التمرين المسن على الحفاظ على الوزن أو خفضه من خلال زيادة الأيض وبناء الكتلة العضلية.</li>
+            <li>ويقلل من أثر الأمراض المزمنة.</li>
+            <li>يحسن المناعة ووظائف القلب وضغط الدم وكثافة العظام والهضم.</li>
+        </ul>
+    </div></div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> <div class="box-content">
+        الرياضة هي أهم حاجة المسن محتاجها في حياته:
+        <ul class="item-list">
+            <li><b>الوزن:</b> بتساعده يحافظ على وزنه أو يخس لأنه بيحرق أكتر وبيبني عضلات.</li>
+            <li><b>الأمراض:</b> بتقلل تعب الأمراض المزمنة.</li>
+            <li><b>وظائف الجسم:</b> الرياضة بتقوي المناعة، وبتحسن شغل القلب، وبتظبط الضغط، وبتقوي العضم، وبتخلي الهضم أحسن.</li>
+        </ul>
+    </div></div>
+</section>
+<section class="topic-card">
+    <div class="topic-title">Benefits and Types of Exercise for the Elderly <br> فوائد وأنواع التمارين للمسنين</div>
+    <div class="box en-box"><span class="box-label">English:</span> 
+        <div class="box-content">
+            Exercise enhances mobility, flexibility, and balance, reducing the risk of falls.
+            <br><br>
+            Mental health benefits:
+            <ul class="item-list">
+                <li>Exercise improves sleep, helping to fall asleep more quickly and sleep more deeply.</li>
+                <li>It boosts mood and self-confidence and helps maintain brain function, preventing memory loss, cognitive decline, and dementia.</li>
+            </ul>
+            Types of beneficial activities:
+            <ul class="item-list">
+                <li>Walking: a simple activity needing only comfortable shoes and can be done anywhere.</li>
+                <li>Older adults' sports or fitness classes: provide motivation, fun, stress relief, and social contact.</li>
+                <li>Yoga: combines poses with breathing to improve strength, flexibility and balance, and can be adapted to any level.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> 
+        <div class="box-content">
+            كما يحسّن الحركة والمرونة والتوازن، ويقلل خطر السقوط.
+            <br><br>
+            الفوائد النفسية:
+            <ul class="item-list">
+                <li>يساعد التمرين على تحسين النوم من حيث سرعة الاستغراق وعمق النوم.</li>
+                <li>كما يرفع المزاج والثقة بالنفس ويُبقي الدماغ نشيطًا مما يساعد في الوقاية من تدهور الذاكرة والخرف.</li>
+            </ul>
+            أنواع أنشطة مفيدة للمسن:
+            <ul class="item-list">
+                <li>المشي: نشاط بسيط لا يتطلب إلا حذاءً مريحًا ويمكن ممارسته في أي مكان.</li>
+                <li>الالتحاق بفصول رياضية أو جماعات لياقة: يعزز الالتزام ويوفّر المتعة وتخفيف الضغوط والتواصل الاجتماعي.</li>
+                <li>اليوجا: تجمع بين أوضاع بدنية وتمارين تنفس لتحسين القوة والمرونة والتوازن، ويمكن تكييفها مع قدرات المسن.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> 
+        <div class="box-content">
+            الرياضة مهمة جداً للمسن لأنها:
+            <ul class="item-list">
+                <li>بتحسن حركته ومرونته وتوازنه، وده بيقلل فرص إنه يقع.</li>
+                <li>بتحسن جودة النوم، فبيعرف ينام أسرع ونومه بيبقى أعمق.</li>
+                <li>بتحسن الحالة المزاجية والثقة بالنفس، وبتحافظ على نشاط المخ وبتحميه من النسيان والخرف.</li>
+            </ul>
+            إيه هي الأنشطة اللي ممكن يعملها؟
+            <ul class="item-list">
+                <li>المشي: أسهل حاجة، مش محتاج غير جزمة مريحة وممكن يتمشى في أي حتة.</li>
+                <li>التمارين الجماعية: زي فصول اللياقة، ودي بتشجع المسن وبتخليه يندمج اجتماعياً ويخرج من ضغوط الحياة.</li>
+                <li>اليوجا: مفيدة جداً لأنها بتجمع بين حركات الجسم والتنفس، وبتقوي الجسم وتزود توازنه، وممكن تتعدل حسب قدرة كل واحد.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Exercise Safety Guidelines for the Elderly <br> اعتبارات أمان التمرين للمسن</div>
+    <div class="box en-box"><span class="box-label">English:</span> 
+        <div class="box-content">
+            <ul class="item-list">
+                <li>Do not exercise on an empty stomach or just after a big meal.</li>
+                <li>Wear comfortable clothing, socks and non-slippery shoes, and bring some water.</li>
+                <li>Avoid exercise in extreme weather.</li>
+                <li>Choose appropriate exercise according to ability and never exceed limits.</li>
+                <li>If there is acute medical problem (fever, pain) or chronic conditions (hypertension, diabetes, IHD, arthritis), medical advice is needed before exercising.</li>
+                <li>Stop exercise and seek medical help if dizziness, fainting, shortness of breath, chest pain, vomiting, nausea or severe pain occur.</li>
+                <li>For prolonged exercise, drink water regularly and take breaks; do not over-exert.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> 
+        <div class="box-content">
+            <ul class="item-list">
+                <li>تجنّب التمرين على معدة فارغة أو فور تناول وجبة كبيرة.</li>
+                <li>ارتداء ملابس مريحة وجوارب وحذاء غير منزلق، مع إحضار ماء.</li>
+                <li>تجنّب التمرين في أجواء حارة أو باردة جدًا.</li>
+                <li>اختيار نوع التمرين بما يتناسب مع القدرة وعدم تجاوز الحد الشخصي.</li>
+                <li>في وجود مشكلات حادة (حمى، ألم) أو أمراض مزمنة (ضغط الدم، السكري، أمراض القلب، التهاب المفاصل) يجب استشارة الطبيب قبل ممارسة الرياضة.</li>
+                <li>التوقف وطلب المساعدة الطبية في حالة حدوث دوار أو إغماء أو ضيق نفس أو ألم صدري أو قيء أو غثيان أو ألم شديد.</li>
+                <li>وعند التمرين لفترات طويلة يجب شرب الماء بانتظام وأخذ فترات راحة وعدم الإفراط في المجهود.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> 
+        <div class="box-content">
+            عشان المسن يتمرن من غير ما يتأذي، لازم يتبع التعليمات دي:
+            <ul class="item-list">
+                <li>ميتمرنش وهو جعان أوي ولا وهو لسه واكل وجبة تقيلة.</li>
+                <li>يلبس لبس مريح وجزمة مش بتزحلق، ودايماً يكون معاه مية.</li>
+                <li>يبعد عن الجو الحر أوي أو البرد أوي.</li>
+                <li>يختار رياضة تناسب صحته وميضغطش على نفسه زيادة عن اللزوم.</li>
+                <li>لو عنده تعب مفاجئ (سخونية أو وجع) أو أمراض مزمنة (ضغط، سكر، قلب، مفاصل)، لازم يسأل الدكتور الأول.</li>
+                <li>لازم يوقف فوراً ويطلب مساعدة لو حس بـ: دوخة، إغماء، نهجان، وجع في صدره، ترجيع، أو وجع شديد.</li>
+                <li>لو هيتمرن وقت طويل، لازم يشرب مية كل شوية ويريح، وميجهدش نفسه زيادة.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Rest and Sleep in Older Adults <br> الراحة والنوم عند المسنين</div>
+    <div class="box en-box"><span class="box-label">English:</span> 
+        <div class="box-content">
+            Common causes of insomnia in older adults:
+            <ul class="item-list">
+                <li>Poor sleep habits and environment (irregular hours, sleeping with TV on).</li>
+                <li>Pain or medical illness.</li>
+                <li>Medications: combined drugs and side effects can impair sleep or stimulate wakefulness.</li>
+                <li>Lack of exercise leading to not feeling sleepy or feeling sleepy all the time.</li>
+                <li>Psychological stress, anxiety, sadness.</li>
+                <li>Sleep disorders such as Restless Legs Syndrome and sleep apnea.</li>
+            </ul>
+            Strategies to improve sleep in older adults:
+            <ul class="item-list">
+                <li>Improve daytime habits: stay socially and mentally engaged to prepare the body for night sleep.</li>
+                <li>Exercise regularly to boost mood and reduce stress and anxiety.</li>
+                <li>Limit caffeine, alcohol, and nicotine.</li>
+                <li>Make the bedroom quiet, dark, cool, and bed comfortable.</li>
+                <li>Maintain a consistent sleep schedule, going to bed and waking up at the same time daily.</li>
+                <li>Develop bedtime rituals (bath, soft music) and limit sleeping pills.</li>
+                <li>Avoid alcohol, heavy or spicy meals, and large fluid intake before bedtime.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> 
+        <div class="box-content">
+            أسباب شائعة للأرق عند المسنين:
+            <ul class="item-list">
+                <li>عادات نوم سيئة وبيئة غير مناسبة (مثل مواعيد نوم غير منتظمة أو النوم أمام التلفاز).</li>
+                <li>الألم أو الأمراض المزمنة.</li>
+                <li>الأدوية؛ فالتعدد الدوائي والآثار الجانبية قد يسببان الأرق أو التنبيه.</li>
+                <li>نقص النشاط البدني مما يسبب عدم الشعور بالنعاس أو النعاس المفرط.</li>
+                <li>الضغوط النفسية والقلق والحزن.</li>
+                <li>اضطرابات النوم مثل متلازمة الساقين غير المستقرتين وتوقف التنفس أثناء النوم.</li>
+            </ul>
+            استراتيجيات لتحسين النوم عند المسنين:
+            <ul class="item-list">
+                <li>تحسين عادات النهار عبر المشاركة الاجتماعية والأنشطة الذهنية لتجهيز الجسم لنوم الليل.</li>
+                <li>ممارسة التمرين بانتظام لتحسين المزاج وتقليل التوتر والقلق.</li>
+                <li>تقليل الكافيين والنيكوتين والكحول.</li>
+                <li>تهيئة غرفة نوم هادئة ومظلمة ومعتدلة الحرارة وسرير مريح.</li>
+                <li>الالتزام بمواعيد ثابتة للنوم والاستيقاظ يومياً.</li>
+                <li>تكوين طقوس ثابتة قبل النوم مثل الاستحمام أو الاستماع لموسيقى هادئة وتقليل الاعتماد على المهدئات.</li>
+                <li>تجنب الكحول والوجبات الثقيلة أو الحارة وكثرة السوائل قبل النوم.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> 
+        <div class="box-content">
+            ليه المسنين بيعانوا من الأرق؟
+            <ul class="item-list">
+                <li>عادات غلط زي النوم قدام التلفزيون أو مواعيد مش ثابتة.</li>
+                <li>الوجع أو الأمراض اللي عندهم.</li>
+                <li>الأدوية الكتير اللي بياخدوها ممكن تأثر على نومهم.</li>
+                <li>قلة الحركة بتخلي الجسم مش محتاج ينام أو يخليه دايماً حاسس بخمول.</li>
+                <li>الزعل والقلق والضغوط النفسية.</li>
+                <li>مشاكل زي "رجليه مش مريحاه" أو نفسه بيتقطع وهو نايم.</li>
+            </ul>
+            إزاي نساعدهم يناموا أحسن؟
+            <ul class="item-list">
+                <li>يشغلوا يومهم بأنشطة اجتماعية وذهنية عشان جسمهم يتعب ويحتاج ينام بالليل.</li>
+                <li>الرياضة المنتظمة بتهدي الأعصاب وبتحسن المود.</li>
+                <li>يقللوا القهوة والشاي والسجاير.</li>
+                <li>الأوضة لازم تكون ضلمة، هادية، حرارتها كويسة، والسرير مريح.</li>
+                <li>يثبتوا ميعاد للنوم وميعاد للصحيان كل يوم.</li>
+                <li>يعملوا روتين قبل النوم (زي حمام دافي أو موسيقى هادية) ويبعدوا عن المنومات.</li>
+                <li>بلاش أكل تقيل أو حراق أو شرب سوائل كتير قبل النوم مباشرة.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Accident Prevention in the Elderly <br> الوقاية من الحوادث عند المسنين</div>
+    <div class="box en-box"><span class="box-label">English:</span> 
+        <div class="box-content">
+            Accidents are the fifth leading cause of death in the elderly.
+            <ul class="item-list">
+                <li>Falls, motor vehicle accidents, fires and contact with hot substances account for 85% of all injury deaths.</li>
+                <li>Falls are the most common cause of accidents in people over 60 and are the cause of about half of all accidental deaths.</li>
+            </ul>
+            Key fall risk factors and prevention tips:
+            <ol class="item-list">
+                <li><strong>Factor 1: Osteoporosis:</strong> Eat or drink sufficient calcium and vitamin D, and do regular weight-bearing exercises.</li>
+                <li><strong>Factor 2: Lack of Physical Activity:</strong> Exercise regularly (e.g., every other day about 15 minutes) and wear proper, supportive shoes with low heels or rubber soles.</li>
+                <li><strong>Factor 3: Impaired Vision:</strong> Have regular eye checkups for cataracts and glaucoma, clean glasses, and use color/contrast to highlight handrails and grab bars.</li>
+                <li><strong>Factor 4: Medications:</strong> Sedatives, antidepressants and antipsychotics can reduce alertness and increase falls. Know side effects, review need for medications regularly, use lowest effective dose, and consider walking aids if balance is affected.</li>
+                <li><strong>Factor 5: Environmental Hazards:</strong> (Home environment risks).</li>
+            </ol>
+        </div>
+    </div>
+    <div class="box ar-box"><span class="box-label">الترجمة:</span> 
+        <div class="box-content">
+            تُعد الحوادث السبب الخامس للوفاة بين المسنين.
+            <ul class="item-list">
+                <li>تمثل حوادث السقوط والسيارات والحرائق واللمس غير المقصود للسوائل والأجسام الساخنة حوالي 85% من وفيات الإصابات.</li>
+                <li>يُعد السقوط أكثر الحوادث شيوعًا فوق سن 60، ويسبب قرابة نصف وفيات الحوادث.</li>
+            </ul>
+            أهم عوامل خطورة السقوط ونصائح الوقاية:
+            <ol class="item-list">
+                <li><strong>العامل 1: هشاشة العظام:</strong> تناول كميات كافية من الكالسيوم وفيتامين (د) مع ممارسة تمارين تحمل الوزن.</li>
+                <li><strong>العامل 2: قلة النشاط البدني:</strong> ممارسة نشاط منتظم (مثلاً 15 دقيقة يومًا بعد يوم) وارتداء أحذية ثابتة ذات نعل غير منزلق وكعب منخفض.</li>
+                <li><strong>العامل 3: ضعف الإبصار:</strong> إجراء فحوص دورية للعين (للمياه البيضاء والزرقاء) وتنظيف النظارة واستخدام الألوان والتباين لتوضيح المقابض ودرابزين السلالم.</li>
+                <li><strong>العامل 4: الأدوية:</strong> قد تؤدي المهدئات ومضادات الاكتئاب والذهان إلى تقليل اليقظة وزيادة خطر السقوط. يجب معرفة الآثار الجانبية ومراجعة ضرورة الأدوية واستعمال أقل جرعة فعالة واستخدام وسائل مساعدة للمشي عند الحاجة.</li>
+                <li><strong>العامل 5: مخاطر البيئة المنزلية.</strong></li>
+            </ol>
+        </div>
+    </div>
+    <div class="box eg-box"><span class="box-label">بالعامية:</span> 
+        <div class="box-content">
+            الحوادث هي خامس سبب للوفاة عند الكبار، ولازم ناخد بالنا جداً:
+            <ul class="item-list">
+                <li>أكتر الحوادث هي الوقوع، حوادث العربيات، والحرائق.</li>
+                <li>الوقوع (السقوط) هو أكتر حاجة بتحصل للي فوق الـ 60 سنة ومسؤول عن نص وفيات الحوادث عندهم.</li>
+            </ul>
+            إيه اللي بيخلي المسن يقع وإزاي نحميه؟
+            <ol class="item-list">
+                <li><strong>هشاشة العظام:</strong> لازم ياخد كالسيوم وفيتامين د، ويعمل تمارين تقوي عضمه.</li>
+                <li><strong>قلة الحركة:</strong> لازم يتحرك بانتظام (حتى لو 15 دقيقة يوم ويوم) ويلبس جزمة مريحة وكعبها واطي ومش بتزحلق.</li>
+                <li><strong>ضعف النظر:</strong> لازم يكشف نظر باستمرار، وينضف نضارته، ونعمل علامات واضحة بالألوان عند السلالم والمقابض عشان يشوفها كويس.</li>
+                <li><strong>الأدوية:</strong> المهدئات وأدوية الاكتئاب بتقلل التركيز وممكن توقّع المسن. لازم نراجع الأدوية مع الدكتور ونستخدم أقل جرعة، ولو محتاج مشاية يستخدمها.</li>
+                <li><strong>مخاطر البيئة:</strong> زي السجاجيد اللي بتزحلق أو الإضاءة الضعيفة في البيت.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+<section class="topic-card">
+    <div class="topic-title">Common Hazards and Prevention Tips <br> المخاطر الشائعة ووسائل الوقاية</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            Common hazards include:
+            <ul class="item-list">
+                <li>Clutter on the floor.</li>
+                <li>Poor lighting.</li>
+                <li>Loose rugs.</li>
+                <li>Lack of grab bars.</li>
+            </ul>
+            Prevention tips:
+            <ul class="item-list">
+                <li>Install handrails on stairs.</li>
+                <li>Keep walkways clear.</li>
+                <li>Ensure good lighting.</li>
+                <li>Remove oversized furniture.</li>
+                <li>Use nightlights.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            تشمل المخاطر الشائعة:
+            <ul class="item-list">
+                <li>الفوضى على الأرض.</li>
+                <li>الإضاءة الضعيفة.</li>
+                <li>السجاد غير المثبّت.</li>
+                <li>عدم وجود مقابض في الحمام والسلم.</li>
+            </ul>
+            ومن وسائل الوقاية:
+            <ul class="item-list">
+                <li>تركيب درابزين.</li>
+                <li>إزالة العوائق من طرق السير.</li>
+                <li>تحسين الإضاءة.</li>
+                <li>إزالة الأثاث الضخم.</li>
+                <li>استخدام إضاءة ليلية.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            الحاجات اللي ممكن تسبب خطر أو وقوع للمسن في البيت:
+            <ul class="item-list">
+                <li>الكراكيب اللي على الأرض.</li>
+                <li>النور الضعيف اللي مش بيخليه يشوف كويس.</li>
+                <li>السجاد اللي بيتزحلق أو مش متثبت.</li>
+                <li>إن مفيش سندات أو مقابض يمسك فيها في الحمام أو على السلم.</li>
+            </ul>
+            نحمي المسن إزاي؟
+            <ul class="item-list">
+                <li>نركب "درابزين" للسلم عشان يسند عليه.</li>
+                <li>نخلي الطرقة والمشايات فاضية ومفيش فيها كراكيب تعبله.</li>
+                <li>نخلي الإضاءة قوية وواضحة.</li>
+                <li>نشيل العفش الكبير اللي ملوش لازمة ومضيق المكان.</li>
+                <li>نركب وناسات أو كشافات ليلية صغيرة عشان لو قام بالليل يشوف طريقه.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Smoking Cessation <br> الإقالع عن التدخين</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            The nurse can discuss these tips with older adults:
+            <ol class="item-list">
+                <li>List all personal reasons for quitting smoking.</li>
+                <li>Get help from doctor, cessation specialist, or group program; discuss using nicotine replacement (patch, gum, nasal spray) with behavior change plan.</li>
+                <li>Reward oneself weekly for not smoking and save the money previously spent on cigarettes.</li>
+            </ol>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            يمكن للممرضة مناقشة هذه النصائح مع المسن:
+            <ol class="item-list">
+                <li>كتابة جميع الأسباب الشخصية للإقلاع عن التدخين.</li>
+                <li>طلب المساعدة من الطبيب أو متخصص الإقلاع أو برامج جماعية، ومناقشة استخدام بدائل النيكوتين (لاصقة، علكة، بخاخ أنفي) مع خطة لتغيير السلوك.</li>
+                <li>مكافأة النفس أسبوعيًا على الامتناع عن التدخين وادخار المال الذي كان يُنفق على السجائر.</li>
+            </ol>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            الممرضة لازم تشجع المسن إنه يبطل سجاير عن طريق:
+            <ol class="item-list">
+                <li>تخليه يكتب لستة بكل الأسباب اللي تخليه عاوز يبطل (زي صحته، ولاده، الفلوس).</li>
+                <li>تخليه يطلب مساعدة من دكتور متخصص، وممكن يستخدم بدائل النيكوتين زي اللزقة أو اللبان أو البخاخة، مع نظام يغير بيه عاداته اليومية.</li>
+                <li>يكافئ نفسه كل أسبوع لما ميدخنش، ويحوش الفلوس اللي كان بيصرفها على السجاير ويجيب بيها حاجة بيحبها.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Health Screening <br> الفحص الصحي الدوري</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            Older adults can live stronger, longer by adhering to recommended screening schedules. Recommended screening schedule includes:
+            <ul class="item-list">
+                <li>Colon Cancer: Colonoscopy every 10 years.</li>
+                <li>Prostate Cancer: Annual PSA and rectal exam for men over 50 with life expectancy ≥10 years.</li>
+                <li>Cancer screening: annual exam of colon, rectum, mouth, skin, breast, cervix, and prostate.</li>
+                <li>Mammography and clinical breast exam every 1 – 2 years for women 60 – 85 years.</li>
+                <li>Diabetes: annual blood glucose test.</li>
+                <li>Blood Pressure: ideally every visit or at least every 3 – 6 months.</li>
+                <li>Vision including glaucoma test every 2 years.</li>
+                <li>Hearing: evaluated every two years.</li>
+                <li>Osteoporosis: at least one test for women over 65.</li>
+                <li>Height and weight measured periodically; dental check ups about three times/year and at least yearly.</li>
+                <li>Cholesterol (total and HDL) every 5 years.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            يمكن للمسنين أن يعيشوا بصورة أقوى وأطول عمرًا بالالتزام ببرامج الفحص الدوري. ومن أمثلة جداول الفحص المقترحة:
+            <ul class="item-list">
+                <li>سرطان القولون: منظار قولون كل 10 سنوات.</li>
+                <li>سرطان البروستاتا: فحص PSA وفحص شرجي سنويًا للرجال فوق 50 عامًا ممن يُتوقع لهم البقاء 10 سنوات أو أكثر.</li>
+                <li>الكشف عن السرطان: فحوص سنوية للأمعاء، والفم، والجلد، والثدي، وعنق الرحم، والبروستاتا حسب الجنس.</li>
+                <li>تصوير الثدي السريري والشعاعي كل 1 – 2 سنة للنساء من 60 – 85 سنة.</li>
+                <li>السكري: تحليل سكر سنوي.</li>
+                <li>ضغط الدم: قياس في كل زيارة طبية أو كل 3 – 6 أشهر.</li>
+                <li>البصر (مع فحص الجلوكوما) كل سنتين.</li>
+                <li>السمع: تقييم دوري كل سنتين.</li>
+                <li>هشاشة العظام: فحص مرة واحدة على الأقل للنساء فوق 65 سنة.</li>
+                <li>قياس الطول والوزن بانتظام، وفحص الأسنان نحو ثلاث مرات سنويًا أو مرة واحدة على الأقل.</li>
+                <li>مستوى الكوليسترول الكلي والنافع كل 5 سنوات تقريبًا.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            عشان المسن يعيش بصحة كويسة لازم يلتزم بمواعيد الكشف دي:
+            <ul class="item-list">
+                <li>سرطان القولون: يعمل منظار كل 10 سنين.</li>
+                <li>سرطان البروستاتا: للرجالة فوق الـ 50، يعملوا تحليل PSA وكشف سنوي.</li>
+                <li>كشف السرطان العام: فحص سنوي للقولون، الفم، الجلد، الثدي، وعنق الرحم.</li>
+                <li>أشعة الثدي (الماموجرام): للستات من سن 60 لـ 85 سنة، كل سنة أو سنتين.</li>
+                <li>السكر: تحليل سكر كل سنة.</li>
+                <li>الضغط: يتقاس في كل زيارة للدكتور أو كل 3 لـ 6 شهور.</li>
+                <li>النظر: فحص نظر ومياه زرقاء كل سنتين.</li>
+                <li>السمع: يطمن على سمعه كل سنتين.</li>
+                <li>هشاشة العظام: فحص مرة واحدة على الأقل للستات فوق الـ 65.</li>
+                <li>الوزن والطول: يتقاسوا بانتظام، وكشف الأسنان من مرة لـ 3 مرات في السنة.</li>
+                <li>الكوليسترول: يتحلل كل 5 سنين.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Psychological Support <br> الدعم النفسي</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            Older adults often face significant life changes that can put them at risk for depression.
+            Causes and risk factors include:
+            <ul class="item-list">
+                <li>Health problems.</li>
+                <li>Loneliness and isolation.</li>
+                <li>Feelings of purposelessness after retirement or disability.</li>
+                <li>Fear of death.</li>
+                <li>Financial worries.</li>
+                <li>Recent bereavement.</li>
+            </ul>
+            Strategies:
+            <ul class="item-list">
+                <li>Regular exercise, adequate sleep, and healthy diet.</li>
+                <li>Planning for life transitions.</li>
+                <li>Seeking support from family and friends.</li>
+                <li>Maintaining interests and social involvement.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            يواجه المسنون تغيرات حياتية كبيرة قد تعرضهم للاكتئاب. وتشمل الأسباب وعوامل الخطر:
+            <ul class="item-list">
+                <li>المشكلات الصحية.</li>
+                <li>العزلة والوحدة.</li>
+                <li>فقدان الإحساس بالهدف بعد التقاعد أو العجز.</li>
+                <li>الخوف من الموت.</li>
+                <li>الضغوط المادية.</li>
+                <li>الحداد بعد فقد شريك أو قريب.</li>
+            </ul>
+            الاستراتيجيات:
+            <ul class="item-list">
+                <li>المواظبة على التمرين، والنوم الكافي، والغذاء الصحي.</li>
+                <li>التخطيط للانتقالات الكبرى.</li>
+                <li>طلب الدعم من الأسرة والأصدقاء.</li>
+                <li>الحفاظ على الهوايات والمشاركة الاجتماعية.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            المسن بيمر بتغييرات صعبة ممكن توصله للاكتئاب، زي:
+            <ul class="item-list">
+                <li>الأمراض الجسدية، والوحدة، وإنه يحس ملوش لازمة بعد المعاش.</li>
+                <li>الخوف من الموت، أو القلق من المصاريف، أو زعل على حد قريب مات.</li>
+            </ul>
+            نساعده إزاي؟
+            <ul class="item-list">
+                <li>يشغل نفسه برياضة خفيفة، وينام كويس، وياكل أكل صحي.</li>
+                <li>يخطط لحياته بعد المعاش هيقضيها إزاي.</li>
+                <li>يتواصل مع أهله وأصحابه وميخجلش يطلب دعمهم.</li>
+                <li>يفضل يمارس هواياته ويشارك في أنشطة اجتماعية.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Spiritual Well-being <br> الصحة الروحية</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            Spiritual beliefs and practices often play a central role in helping older adults navigate life challenges.
+            Strategies:
+            <ul class="item-list">
+                <li>Assess supports and use problem solving for conflicts related to spirituality.</li>
+                <li>Identify how faith gives meaning to life.</li>
+                <li>Find comforting environments.</li>
+                <li>Use prayer, meditation, relaxation, artistic expression or professional therapy as needed.</li>
+                <li>Benefit from telephone reassurance programs, televised religious services, regular meetings with religious leaders, and reading religious books and praying.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            تلعب المعتقدات والممارسات الروحية دورًا مهمًا في مساعدة المسنين على مجابهة تحديات الحياة. وتشمل الاستراتيجيات:
+            <ul class="item-list">
+                <li>تقييم مصادر الدعم المتاحة، وحل النزاعات المرتبطة بالجانب الروحي.</li>
+                <li>اكتشاف كيف تمنح العقيدة معنى للحياة.</li>
+                <li>اختيار بيئة مريحة.</li>
+                <li>استخدام الصلاة والتأمل والاسترخاء والتعبير الفني أو العلاج النفسي عند الحاجة.</li>
+                <li>الاستفادة من برامج الاتصال الهاتفي الاطمئناني، والبرامج الدينية المتلفزة، واللقاءات المنتظمة برجال الدين، وقراءة الكتب الدينية والدعاء.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            الدين والروحانيات بيساعدوا المسن جداً إنه يتحمل الصعاب:
+            <ul class="item-list">
+                <li>نشوف إيه اللي بيريح المسن روحياً ونساعده فيه.</li>
+                <li>نخليه يركز إزاي إيمانه بيدي معنى لحياته ويصبره.</li>
+                <li>يقعد في أماكن هادية ومريحة لنفسيته.</li>
+                <li>يشغل وقته بالصلاة، التأمل، الاسترخاء، أو حتى الرسم والأعمال الفنية.</li>
+                <li>ممكن يتابع برامج دينية في التليفزيون، أو يكلم حد من رجال الدين، أو يقرأ كتب دينية ويدعي.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Prevent Drug Misuse <br> منع سوء استخدام الأدوية</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            <ul class="item-list">
+                <li>Provide necessary information to patient/caregiver including reason for drug, expected benefits, possible side-effects, and possible food/drug interactions.</li>
+                <li>Regularly review the need for continued drug therapy.</li>
+                <li>Teach elderly and caregiver to simplify the medication regimen by reducing unnecessary drugs whenever possible.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            <ul class="item-list">
+                <li>تزويد المسن أو مقدّم الرعاية بمعلومات واضحة عن سبب الدواء وفوائده وآثاره الجانبية المحتملة وتداخلاته مع الطعام أو أدوية أخرى.</li>
+                <li>مراجعة مدى الحاجة لاستمرار كل دواء بانتظام.</li>
+                <li>تعليم المسن ومقدّم الرعاية تبسيط جدول الأدوية وتقليل الأدوية غير الضرورية قدر الإمكان.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            عشان المسن مياخدش أدوية غلط أو تضره:
+            <ul class="item-list">
+                <li>لازم المسن واللي بياخد باله منه يعرفوا كل دواء بتاع إيه؟ وفائدته إيه؟ وإيه آثاره الجانبية؟ وهل بيتعارض مع أكل معين؟</li>
+                <li>كل فترة لازم الدكتور يراجع الأدوية دي ويشوف هل لسه محتاجها ولا لأ.</li>
+                <li>نحاول نبسط مواعيد الأدوية ونقلل أي دواء ملوش لازمة عشان ميتلخبطش.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="topic-card">
+    <div class="topic-title">Barriers to Health Promotion <br> معوّقات تعزيز الصحة عند المسنين</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            A - Barriers related to health professionals:
+            <ul class="item-list">
+                <li>Negative attitudes regarding ageing due to insufficient knowledge and lack of exposure to healthy elders; health promotion may be viewed as unnecessary or costly.</li>
+                <li>Lack of knowledge regarding benefits of screening; belief that elders are unable or unwilling to learn new behaviors.</li>
+                <li>Health promotion, screening and education may require more time with elders.</li>
+            </ul>
+            B - Barriers related to elders:
+            <ul class="item-list">
+                <li>Fatalism regarding own health: elders may under-report symptoms believing they are part of normal ageing.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            أ - معوّقات متعلّقة بمقدمي الرعاية:
+            <ul class="item-list">
+                <li>اتجاهات سلبية عن الشيخوخة نتيجة نقص المعرفة وقلة التعامل مع مسنين أصحاء، مما يجعل أنشطة تعزيز الصحة تبدو غير ضرورية أو مكلفة.</li>
+                <li>نقص المعرفة بفوائد الفحص المبكر، والاعتقاد الخاطئ بأن المسنين لا يستطيعون أو لا يرغبون في تغيير سلوكياتهم.</li>
+                <li>كما تحتاج أنشطة التعزيز والفحص والتثقيف إلى وقت أطول مع المريض المسن.</li>
+            </ul>
+            ب - معوّقات متعلقة بالمسنين:
+            <ul class="item-list">
+                <li>النزعة القدرية تجاه الصحة؛ حيث يعتبر المسن بعض الأعراض جزءًا طبيعيًا من الشيخوخة فلا يبلّغ عنها.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            إيه اللي بيعطلنا عن الاهتمام بصحة المسن؟
+            <ul class="item-list">
+                <li><b>حاجات تخص الدكاترة والتمريض:</b> زي إنهم واخدين فكرة سلبية عن السن الكبير، أو فاكرين إن الوقاية ملهاش لازمة أو غالية، أو فاكرين إن المسن مش هيعرف يغير عاداته، وكمان المسن بيحتاج وقت ومجهود أكبر في الشرح.</li>
+                <li><b>حاجات تخص المسن نفسه:</b> إنه بيستسلم ويقول "أنا كبرت خلاص"، وبيفتكر إن التعب والوجع ده شيء طبيعي مع السن فمبيشتكيش ولا بيروح يكشف.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<section class="topic-card">
+    <div class="topic-title">Barriers to Health Screening and Participation (عقبات الفحص الصحي والمشاركة)</div>
+    <div class="box en-box">
+        <span class="box-label">English:</span>
+        <div class="box-content">
+            <ul class="item-list">
+                <li>Limited access (transportation, convenience, lack of facilities), especially in rural areas, and long waits discourage participation.</li>
+                <li>Misperception of benefits of screening, leading to late presentation and advanced disease stages.</li>
+                <li>Reliance on physician to initiate screening or lifestyle advice despite desire for a healthy lifestyle.</li>
+                <li>Emotional concerns: fear of diagnosis, fear of institutionalization, embarrassment and loss of dignity in certain procedures (e.g. pelvic exam, mammography).</li>
+                <li>Cost of screening programs is a barrier because most elders live on fixed incomes.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box ar-box">
+        <span class="box-label">الترجمة:</span>
+        <div class="box-content">
+            <ul class="item-list">
+                <li>ضعف الوصول للخدمات (مواصلات، بُعد المرافق، الانتظار الطويل) خاصةً في الريف.</li>
+                <li>سوء فهم أهمية الفحص المبكر مما يؤدي إلى اكتشاف المرض في مراحل متقدمة.</li>
+                <li>الاعتماد الكامل على الطبيب في اقتراح الفحوص وتغيير نمط الحياة.</li>
+                <li>مخاوف نفسية مثل الخوف من تأكيد وجود مرض، والخوف من الإقامة بالمؤسسات الصحية، والحرج من بعض الفحوص (مثل فحص الحوض، وتصوير الثدي الشعاعي "الماموجرام").</li>
+                <li>وتُعد تكلفة الفحوص الوقائية عائقًا مهمًا لأن كثيرًا من المسنين يعيشون على دخل ثابت ومحدود.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="box eg-box">
+        <span class="box-label">بالعامية:</span>
+        <div class="box-content">
+            دي الأسباب اللي بتخلي كبار السن ميعملوش فحوصات دورية أو يهتموا بالكشف المبكر:
+            <ul class="item-list">
+                <li>صعوبة المشوار: مفيش مواصلات سهلة، أو المستشفيات بعيدة عنهم خصوصاً في الأرياف، ده غير طوابير الانتظار اللي بتخليهم يكسلوا يروحوا.</li>
+                <li>مش فاهمين الفايدة: مش مستوعبين إن الفحص بدري بيحمي، فبيستنوا لما المرض يظهر ويتعبهم ويكون وصل لمرحلة متأخرة.</li>
+                <li>مستنيين الدكتور: المسن بيبقى مستني الدكتور هو اللي يطلب منه يعمل إشاعة أو تحليل أو يغير أكله، مبيبدأش هو من نفسه حتى لو عايز يعيش بصحة.</li>
+                <li>خوف وإحراج: بيبقوا خايفين يطلع عندهم مرض فعلاً، أو خايفين يتحجزوا في المستشفى، وساعات بيتحرجوا من كشف العورة في بعض الفحوصات زي فحص الثدي أو الحوض.</li>
+                <li>المصاريف: الفحوصات دي بتبقى غالية، وأغلب كبار السن بيبقى دخلهم هو المعاش الثابت بس، فبيستخسروا يدفعوا في فحوصات وقائية.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+        </main>
+    </div>
+
+    <script>
+        let currentFont = 12;
+        let currentCols = 2;
+        let isEditable = false;
+        let allowSplit = false;
+
+        function changeFont(delta) {
+            currentFont = Math.max(8.5, Math.min(20, +(currentFont + delta).toFixed(1)));
+            document.documentElement.style.setProperty('--font-scale', currentFont + 'px');
+        }
+
+        function toggleCols() {
+            currentCols = currentCols === 2 ? 3 : (currentCols === 3 ? 1 : 2);
+            document.documentElement.style.setProperty('--cols', currentCols);
+            document.getElementById('colsBtn').textContent = 'الأعمدة (' + currentCols + ') 📐';
+        }
+
+        function toggleSplitMode() {
+            allowSplit = !allowSplit;
+            document.body.classList.toggle('allow-split', allowSplit);
+            const btn = document.getElementById('splitBtn');
+            btn.textContent = allowSplit ? '📑 وضع الضغط الأقصى' : '📄 فقرة كاملة بالصفحة';
+        }
+
+        function toggleSection(type) {
+            if (type === 'ar') {
+                const hidden = document.body.classList.toggle('hide-ar');
+                const btn = document.getElementById('toggleArBtn');
+                btn.classList.toggle('toggle-off', hidden);
+                btn.textContent = hidden ? 'الفصحى ✕' : 'الفصحى ✓';
+            } else {
+                const hidden = document.body.classList.toggle('hide-eg');
+                const btn = document.getElementById('toggleEgBtn');
+                btn.classList.toggle('toggle-off', hidden);
+                btn.textContent = hidden ? 'العامية ✕' : 'العامية ✓';
+            }
+        }
+
+        function filterCards(query) {
+            const q = (query || '').trim().toLowerCase();
+            const cards = document.querySelectorAll('.topic-card');
+            cards.forEach(card => {
+                const match = !q || card.innerText.toLowerCase().includes(q);
+                card.classList.toggle('search-hidden', !match);
+            });
+        }
+
+        function toggleEdit() {
+            isEditable = !isEditable;
+            const area = document.getElementById('printableArea');
+            const btn = document.getElementById('editBtn');
+            const saveBtn = document.getElementById('saveHtmlBtn');
+            area.contentEditable = isEditable;
+            if (isEditable) {
+                btn.textContent = '✅ إنهاء التعديل';
+                btn.style.background = '#dc2626';
+                area.style.outline = '2px dashed #8b5cf6';
+                saveBtn.style.display = 'inline-block';
+            } else {
+                btn.textContent = '✏️ تعديل';
+                btn.style.background = '#8b5cf6';
+                area.style.outline = 'none';
+            }
+        }
+
+        function saveEditedHTML() {
+            const area = document.getElementById('printableArea');
+            const prevEditable = area.contentEditable;
+            area.contentEditable = false;
+            area.style.outline = 'none';
+            const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            area.contentEditable = prevEditable;
+
+            const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = "تمريض مسنين  Health Promotion of the Elderly_معدل.html";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadDirectPDF() {
+            const element = document.getElementById('printableArea');
+            const opt = {
+                margin:       [5, 5, 5, 5],
+                filename:     "تمريض مسنين  Health Promotion of the Elderly.pdf",
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, letterRendering: true },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['css', 'legacy'], avoid: ['.topic-card', '.box', '.topic-title', 'li'] }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+</html>
